@@ -84,24 +84,36 @@ class MCartDrawer extends HTMLElement {
 
   open(triggeredBy) {
     if (triggeredBy) this.setActiveElement(triggeredBy);
+    this.closing = null;
+    cancelAnimationFrame(this.openFrame);
     this.classList.add("m-cart-drawer--active");
     document.documentElement.classList.add("prevent-scroll");
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        this.style.setProperty("--m-bg-opacity", "0.5");
-        this.cartDrawerInner.style.setProperty("--translate-x", "0");
-        window.MinimogEvents.emit(MinimogTheme.pubSubEvents.openCartDrawer);
-      });
+    const reveal = () => {
+      this.style.setProperty("--m-bg-opacity", "0.35");
+      this.cartDrawerInner.style.setProperty("--translate-x", "0");
+      window.MinimogEvents.emit(MinimogTheme.pubSubEvents.openCartDrawer);
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return reveal();
+    this.openFrame = requestAnimationFrame(() => {
+      this.openFrame = requestAnimationFrame(reveal);
     });
   }
 
   close() {
+    cancelAnimationFrame(this.openFrame);
     this.style.setProperty("--m-bg-opacity", "0");
-    this.cartDrawerInner.style.setProperty("--translate-x", "100%");
-    setTimeout(() => {
+    const panel = this.cartDrawerInner;
+    panel.style.setProperty("--translate-x", "100%");
+    const slide = panel.getAnimations?.().find(animation => animation.transitionProperty === "transform");
+    const finish = () => {
+      if (this.closing !== finish) return;
+      this.closing = null;
       this.classList.remove("m-cart-drawer--active");
-      document.documentElement.classList.remove("prevent-scroll");
-    }, 300);
+      MinimogTheme.releaseOverlayScroll();
+    };
+    this.closing = finish;
+    if (slide) slide.finished.then(finish, finish);
+    else finish();
   }
 
   setActiveElement(element) {

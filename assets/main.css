@@ -69,8 +69,8 @@ body :is(
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: color 180ms ease, background-color 180ms ease,
-      border-color 180ms ease, translate 180ms ease-out;
+    transition: color var(--m-duration-quick) ease, background-color var(--m-duration-quick) ease,
+      border-color var(--m-duration-quick) ease, translate var(--m-duration-quick) ease-out;
 
     /* Independent translate preserves transforms used by section reveals. */
     &:not(:disabled, [disabled], [aria-disabled="true"], .disabled, .m-button--disabled,
@@ -81,7 +81,7 @@ body :is(
       }
       &:active {
         translate: 0 1px;
-        transition-duration: 80ms;
+        transition-duration: var(--m-duration-short);
       }
     }
   }
@@ -131,7 +131,7 @@ body :is(
   filter: invert(0);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .m-help-actions img { transition: filter 180ms ease; }
+  .m-help-actions img { transition: filter var(--m-duration-quick) ease; }
 }
 
 /* The whole carousel card is the link, not just the label. */
@@ -148,6 +148,71 @@ body :is(
   transition: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .m-button.m-button--link::before { transition: transform 180ms ease-out; }
+  .m-button.m-button--link::before { transition: transform var(--m-duration-quick) ease-out; }
 }
 .m-button.m-button--link:is(:hover, :focus)::before { transform: scaleX(.65); }
+
+:root {
+  --m-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --m-duration-quick: 180ms;
+  --m-duration-menu: 220ms;
+  --m-duration-slide: 300ms;
+  --m-duration-crossfade: 350ms;
+  --m-duration-zoom: 550ms;
+}
+
+.m-product-card__main-image,
+.m-product-card__hover-image {
+  transition: opacity var(--m-duration-crossfade) ease, transform var(--m-duration-zoom) var(--m-ease-out);
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .m-product-card__media:hover .m-product-card__main-image,
+  .m-product-card--show-second-img .m-product-card__media:hover .m-product-card__hover-image {
+    transform: scale(1.03);
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .m-product-card__media:hover .m-product-card__main-image,
+  .m-product-card--show-second-img .m-product-card__media:hover .m-product-card__hover-image {
+    transform: none;
+  }
+}
+
+.m-search-popup {
+  visibility: hidden;
+  transition: opacity var(--m-duration-menu) ease, visibility 0s var(--m-duration-menu);
+}
+
+.m-search-popup.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.m-search-popup--wrapper {
+  --m-translate-y: -6px;
+  transition: transform var(--m-duration-menu) var(--m-ease-out);
+}
+
+m-cart-drawer.m-cart-drawer {
+  --m-bg-opacity: 0;
+  transition: background-color var(--m-duration-slide) ease;
+}
+
+.m-cart-drawer .m-cart-drawer__inner {
+  transition: transform var(--m-duration-slide) var(--m-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-product-card__main-image,
+  .m-product-card__hover-image,
+  .m-product-card__action,
+  .m-search-popup,
+  .m-search-popup--wrapper,
+  m-cart-drawer.m-cart-drawer,
+  .m-cart-drawer .m-cart-drawer__inner {
+    transition: none;
+  }
+}

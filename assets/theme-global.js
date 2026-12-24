@@ -26,6 +26,12 @@ MinimogTheme.config = {
   mediaQueryTablet: "screen and (max-width: 1023px)",
 };
 
+MinimogTheme.releaseOverlayScroll = function () {
+  if (!document.querySelector(".m-menu-drawer.open, .m-cart-drawer--active, .m-show-search")) {
+    document.documentElement.classList.remove("prevent-scroll");
+  }
+};
+
 MinimogTheme.initWhenVisible = function (options) {
   const threshold = options.threshold ? options.threshold : 0;
 
@@ -71,51 +77,6 @@ MinimogTheme.initWhenVisible = function (options) {
       document.dispatchEvent(new CustomEvent("unmatchTablet"));
     }
   };
-
-  // Page transition
-  var fader = document.querySelector(".m-page-transition");
-  function __fadeInPage() {
-    if (!window.AnimationEvent || !fader) return;
-
-    let ignore_beforeunload = false;
-
-    const loadingDesignMode = fader.dataset.designMode === "true";
-
-    document.querySelectorAll("a[href^=mailto], a[href^=tel]").forEach((link) => {
-      link.addEventListener("click", () => {
-        ignore_beforeunload = true;
-      });
-    });
-
-    if (loadingDesignMode && Shopify.designMode) {
-      fader.classList.add("m-page-transition--design-mode");
-    } else {
-      // Page transition
-      window.addEventListener("beforeunload", () => {
-        if (!ignore_beforeunload) fader.classList.add("fade-in");
-      });
-      window.addEventListener("DOMContentLoaded", () => {
-        document.documentElement.classList.remove("m:overflow-hidden");
-        document.body.classList.remove("m:overflow-hidden");
-        setScrollbarWidth();
-
-        // fader.classList.remove('fade-in')
-        setTimeout(() => {
-          fader.classList.add("fade-out");
-        }, 300);
-
-        document.dispatchEvent(new CustomEvent("page:loaded"));
-      });
-      window.addEventListener("pageshow", (event) => {
-        // Removes unload class when returning to page via history
-        if (event.persisted) {
-          fader.classList.remove("fade-in");
-          // fader.classList.add('fade-out');
-        }
-      });
-    }
-  }
-  __fadeInPage();
 })();
 
 class HTMLUpdateUtility {
@@ -1940,7 +1901,8 @@ if (!customElements.get("m-search-popup")) {
       };
 
       const searchPopup = document.querySelector("[data-search-popup]");
-      if (!searchPopup) return;
+      if (!searchPopup || searchPopup.dataset.initialized) return;
+      searchPopup.dataset.initialized = "true";
 
       this.domNodes = queryDomNodes(this.selectors, searchPopup);
       this.domNodes.searchPopup = searchPopup;
@@ -1983,13 +1945,10 @@ if (!customElements.get("m-search-popup")) {
     openSearchPopup() {
       const { searchPopup, input, container } = this.domNodes;
       searchPopup.style.removeProperty("visibility");
-      searchPopup.style.setProperty("opacity", "1");
+      searchPopup.classList.add("is-open");
       container.classList.add("m-show-search");
       this.setAttribute("open", true);
-      setTimeout(() => {
-        container.style.removeProperty("--m-durations");
-        input.focus();
-      }, 350);
+      input.focus({ preventScroll: true });
       document.documentElement.classList.add("prevent-scroll");
       MinimogEvents.emit(MinimogTheme.pubSubEvents.openSearchPopup, this);
     }
@@ -1997,13 +1956,9 @@ if (!customElements.get("m-search-popup")) {
     closeSearchPopup() {
       const { searchPopup, container } = this.domNodes;
       container.classList.remove("m-show-search");
-      searchPopup.style.setProperty("opacity", "0");
-      setTimeout(() => {
-        searchPopup.style.setProperty("visibility", "hidden");
-        container.style.setProperty("--m-durations", ".3s");
-        document.documentElement.classList.remove("prevent-scroll");
-        this.removeAttribute("open");
-      }, 350);
+      searchPopup.classList.remove("is-open");
+      this.removeAttribute("open");
+      MinimogTheme.releaseOverlayScroll();
     }
   }
 

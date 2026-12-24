@@ -13,16 +13,13 @@
   endif
 
   assign body_classes = 'template-' | append: template.name | append: ' ' | append: template.suffix | append: ' m-gradient m-color-' | append: settings.default_color_scheme
-  if settings.page_transition
-    assign body_classes = body_classes | append: ' m:overflow-hidden'
-  endif
   if template.suffix == 'about-us'
     assign body_classes = body_classes | append: ' sf__page-about'
   endif
 %}
 <!doctype html>
 <html
-  class="no-js {% if settings.page_transition %} m:overflow-hidden{% endif %}"
+  class="no-js"
   lang="{{ request.locale.iso_code }}"
   data-template="{{ template.name }}"
   {% if enable_rtl %}

@@ -1,41 +1,29 @@
 {% if settings.page_transition %}
   <style>
-    .m-page-transition {
+      .m-page-transition {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
+        inset: 0;
         z-index: 999999;
         background: #fff;
         pointer-events: none;
         display: flex;
         align-items: center;
         justify-content: center;
-        max-width: 100vw;
-        max-height: 100vh;
-				transition-property: opacity, visibility;
-				transition-duration: var(--m-duration-default);
-				transition-timing-function: ease;
+        transition: opacity var(--m-duration-quick) ease-out, visibility 0s var(--m-duration-quick);
+      }
+      .no-js .m-page-transition,
+      .m-page-transition.fade-out .m-page-transition__spinner {
+        display: none;
       }
       .m-page-transition.fade-out {
         opacity: 0;
         visibility: hidden;
       }
-			.m-page-transition.m-page-transition--design-mode {
-				opacity: 1;
-				visibility: visible;
-			}
-      .m-page-transition.fade-in {
-        opacity: 1;
-        visibility: visible;
+      @media (prefers-reduced-motion: reduce) {
+        .m-page-transition:not(.m-page-transition--design-mode) {
+          display: none;
+        }
       }
-      .m-page-transition.fade-out .m-page-transition__spinner-content {
-        display: none;
-      }
-			.m-page-transition.m-page-transition--design-mode .m-page-transition__spinner-content {
-				display: block;
-			}
       .m-page-transition__spinner {
         width: var(--loading-size);
         color: var(--loading-color);
@@ -75,8 +63,8 @@
       }
   </style>
   <div
-    class="m-page-transition"
-		data-design-mode="{{ settings.loading_design_mode }}"
+    class="m-page-transition{% if request.design_mode and settings.loading_design_mode %} m-page-transition--design-mode{% endif %}"
+    aria-hidden="true"
     style="--loading-size: {{ settings.loading_size }}px; --loading-color: {{ settings.loading_color }};"
   >
     <div class="m-page-transition__spinner">

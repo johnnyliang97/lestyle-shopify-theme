@@ -5,8 +5,25 @@ if (!customElements.get("m-custom-card-carousel")) {
     }
 
     connectedCallback() {
+      this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       this.initSlider();
+      this.motion.addEventListener?.('change', this.updateMotion);
     }
+
+    disconnectedCallback() {
+      this.motion.removeEventListener?.('change', this.updateMotion);
+      this.swiper?.destroy();
+    }
+
+    updateMotion = () => {
+      if (!this.swiper) return;
+      this.swiper.params.speed = this.motion.matches ? 0 : 300;
+      if (this.dataset.autoplay === "true" && this.swiper.autoplay) {
+        this.swiper.params.autoplay.enabled = !this.motion.matches;
+        if (this.motion.matches) this.swiper.autoplay.stop();
+        else this.swiper.autoplay.start();
+      }
+    };
 
     initSlider() {
       const slideContainer = this.querySelector(".swiper-container");
@@ -14,7 +31,7 @@ if (!customElements.get("m-custom-card-carousel")) {
 
       const items = parseInt(this.dataset.items) || 4;
       const autoplay = this.dataset.autoplay === "true";
-      const autoplaySpeed = parseInt(this.dataset.autoplaySpeed) || 5000;
+      const autoplaySpeed = (Number(this.dataset.autoplaySpeed) || 5) * 1000;
       const showPagination = this.dataset.showPagination === "true";
       const showNavigation = this.dataset.showNavigation === "true";
 
@@ -24,7 +41,8 @@ if (!customElements.get("m-custom-card-carousel")) {
           spaceBetween: 16,
           centeredSlides: true,
           centeredSlidesBounds: true,
-          autoplay: autoplay ? { delay: autoplaySpeed } : false,
+          speed: this.motion.matches ? 0 : 300,
+          autoplay: autoplay ? { enabled: !this.motion.matches, delay: autoplaySpeed } : false,
           navigation: showNavigation ? {
             nextEl: this.querySelector(".swiper-button-next"),
             prevEl: this.querySelector(".swiper-button-prev"),
@@ -58,13 +76,6 @@ if (!customElements.get("m-custom-card-carousel")) {
             resize: () => this.updateArrowPosition()
           }
         });
-        
-        // Initial update
-        this.updateArrowPosition();
-        
-        // Additional safety check for resize
-        window.addEventListener('resize', () => this.updateArrowPosition());
-        
       } else {
           console.warn('MinimogLibs.Swiper not found. Make sure vendor scripts are loaded.');
       }

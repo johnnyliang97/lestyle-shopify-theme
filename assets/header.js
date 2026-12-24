@@ -11,7 +11,7 @@ class MHeader extends HTMLElement {
     this.domNodes = queryDomNodes(this.selectors, this);
     this.innerWidth = window.innerWidth;
     this.headerOffsetTop = this.domNodes.headerWrapper.offsetTop;
-    this.headerHeight = this.domNodes.headerWrapper.offsetHeight;
+    this.scrollAnchor = 0;
     this.stickyHeader = this.dataset.sticky;
 
     this.classes = {
@@ -29,14 +29,19 @@ class MHeader extends HTMLElement {
     this.transparentHeader =
       this.domNodes && this.domNodes.headers[0] && this.domNodes.headers[0].dataset.transparent === "true";
     this.initAddon();
-    this.handleSticky();
-    document.addEventListener("matchMobile", () => this.handleSticky());
-    document.addEventListener("unmatchMobile", () => this.handleSticky());
     this.siteNav = new SiteNav(this);
     window.__sfHeader = this;
-    window.addEventListener("resize", () => {
-      this.innerWidth = window.innerWidth;
-    });
+  }
+
+  connectedCallback() {
+    this.measureHeader();
+    window.addEventListener("resize", this.measureHeader);
+    window.addEventListener("scroll", this.handleSticky, { passive: true });
+  }
+
+  disconnectedCallback() {
+    window.removeEventListener("resize", this.measureHeader);
+    window.removeEventListener("scroll", this.handleSticky);
   }
 
   initAddon() {
@@ -46,7 +51,10 @@ class MHeader extends HTMLElement {
       MinimogTheme && MinimogTheme.Wishlist && MinimogTheme.Wishlist.updateWishlistCount();
     }
   }
-  handleSticky() {
+
+  measureHeader = () => {
+    this.innerWidth = window.innerWidth;
+    this.headerHeight = this.domNodes.headerWrapper.offsetHeight;
     let extraSpace = 20;
     const sectionGroups = document.querySelectorAll(".shopify-section-group-header-group");
     sectionGroups.forEach((section) => {
@@ -57,38 +65,40 @@ class MHeader extends HTMLElement {
     const topBar = document.querySelector(".m-topbar");
     if (topBar) extraSpace += topBar.offsetHeight;
 
-    let lastScroll = 0;
-    window.addEventListener("scroll", () => {
-      const currentScroll = window.scrollY;
-      if (currentScroll <= extraSpace) {
-        this.classList.remove(this.classes.scrollUp, this.classes.stuck, this.classes.always);
-        document.body.classList.remove(this.classes.headerScrollUp, this.classes.headerScrollDown);
-        return;
-      }
+    this.extraSpace = extraSpace;
+    this.handleSticky();
+  };
 
-      if (this.stickyHeader === "on_scroll_up") {
-        this.classList.add(this.classes.stuck);
-      } else if (this.stickyHeader === "always") {
-        this.classList.add(this.classes.always);
-      }
+  handleSticky = () => {
+    const y = Math.max(0, window.scrollY);
+    const threshold = 10;
+    let state = this.scrollState;
 
-      if (
-        currentScroll > this.headerHeight + extraSpace &&
-        currentScroll > lastScroll &&
-        !this.classList.contains(this.classes.scrollDown)
-      ) {
-        this.classList.remove(this.classes.scrollUp);
-        document.body.classList.remove(this.classes.headerScrollUp);
-        this.classList.add(this.classes.scrollDown);
-        document.body.classList.add(this.classes.headerScrollDown);
-      } else if (currentScroll < lastScroll && this.classList.contains(this.classes.scrollDown)) {
-        this.classList.remove(this.classes.scrollDown);
-        document.body.classList.remove(this.classes.headerScrollDown);
-        this.classList.add(this.classes.scrollUp);
-        document.body.classList.add(this.classes.headerScrollUp);
+    if (y <= this.extraSpace) {
+      state = "top";
+      this.scrollAnchor = y;
+    } else if (state === "down") {
+      this.scrollAnchor = Math.max(this.scrollAnchor, y);
+      if (this.scrollAnchor - y >= threshold) state = "up";
+    } else {
+      this.scrollAnchor = Math.min(this.scrollAnchor, y);
+      if (y > this.headerHeight + this.extraSpace && y - this.scrollAnchor >= threshold) {
+        state = "down";
+      } else if (!state || state === "top") {
+        state = "stuck";
       }
-      lastScroll = currentScroll;
-    });
-  }
+    }
+
+    if (state === this.scrollState) return;
+    this.scrollState = state;
+    this.scrollAnchor = y;
+    const sticky = state !== "top";
+    this.classList.toggle(this.classes.stuck, sticky && this.stickyHeader === "on_scroll_up");
+    this.classList.toggle(this.classes.always, sticky && this.stickyHeader === "always");
+    this.classList.toggle(this.classes.scrollDown, state === "down");
+    this.classList.toggle(this.classes.scrollUp, state === "up");
+    document.body.classList.toggle(this.classes.headerScrollDown, state === "down");
+    document.body.classList.toggle(this.classes.headerScrollUp, state === "up");
+  };
 }
 customElements.define("m-header", MHeader);

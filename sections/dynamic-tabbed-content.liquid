@@ -50,8 +50,7 @@
     min-width: var(--dtc-min-tab-width);
     height: var(--dtc-tab-height-desktop);
     outline: none;
-    transition: flex-grow var(--dtc-transition) ease;
-    will-change: flex-grow;
+    transition: flex-grow var(--dtc-transition) var(--m-ease-out);
     display: block;
     text-decoration: none;
     color: inherit;
@@ -92,7 +91,6 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    transform: translateZ(0);
   }
 
   #m-section--{{ section.id }} .dtc__panel::before {
@@ -102,7 +100,7 @@
     background: rgba(0, 0, 0, var(--dtc-overlay-opacity));
     z-index: 1;
     opacity: 1;
-    transition: opacity var(--dtc-transition) ease;
+    transition: opacity var(--dtc-transition) var(--m-ease-out);
   }
 
   #m-section--{{ section.id }} .dtc__content {
@@ -127,7 +125,7 @@
     font-size: 28px;
     font-weight: 400;
     transform: translate3d(0, 0, 0);
-    transition: transform var(--dtc-transition) ease;
+    transition: transform var(--dtc-transition) var(--m-ease-out);
   }
 
   #m-section--{{ section.id }} .dtc__subheading {
@@ -138,7 +136,7 @@
     overflow: hidden;
     opacity: 0;
     transform: translate3d(0, 6px, 0);
-    transition: max-height var(--dtc-transition) ease, opacity 200ms ease, transform 200ms ease;
+    transition: max-height var(--dtc-transition) var(--m-ease-out), opacity var(--m-duration-quick) ease, transform var(--m-duration-menu) var(--m-ease-out);
     transition-delay: 0ms;
     max-width: 520px;
   }
@@ -147,11 +145,11 @@
     max-height: 120px;
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    transition-delay: 150ms;
+    transition-delay: var(--m-duration-short);
   }
 
   #m-section--{{ section.id }} .dtc__tab.is-expanded .dtc__heading {
-    transform: translate3d(0, -14px, 0);
+    transform: translate3d(0, -8px, 0);
   }
 
   #m-section--{{ section.id }} .dtc__tab.is-expanded .dtc__panel::before {
@@ -165,7 +163,7 @@
 
   #m-section--{{ section.id }} .dtc__tab:hover .dtc__heading,
   #m-section--{{ section.id }} .dtc__tab:focus-within .dtc__heading {
-    transform: translate3d(0, -14px, 0);
+    transform: translate3d(0, -8px, 0);
   }
 
   #m-section--{{ section.id }} .dtc__tab:hover .dtc__subheading,
@@ -173,7 +171,16 @@
     max-height: 120px;
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    transition-delay: 150ms;
+    transition-delay: var(--m-duration-short);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #m-section--{{ section.id }} .dtc__tab,
+    #m-section--{{ section.id }} .dtc__panel::before,
+    #m-section--{{ section.id }} .dtc__heading,
+    #m-section--{{ section.id }} .dtc__subheading {
+      transition: none;
+    }
   }
 
   @media screen and (max-width: 768px) and (prefers-reduced-motion: no-preference) {
@@ -197,7 +204,6 @@
       min-width: 0;
       height: auto;
       transition: none;
-      will-change: auto;
     }
 
     #m-section--{{ section.id }} .dtc__panel {

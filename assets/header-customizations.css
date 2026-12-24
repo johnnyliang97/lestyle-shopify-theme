@@ -223,3 +223,88 @@
     background: transparent;
   }
 }
+
+.m-header__wrapper {
+  transition: transform var(--m-duration-slide) var(--m-ease-out);
+  will-change: auto;
+}
+
+.m-header header, .m-header .m-menu-bar, .m-sub-menu__item > a {
+  transition: background-color var(--m-duration-quick) ease, color var(--m-duration-quick) ease;
+}
+
+.m-header__bg, .m-header__dropdown-bg, .m-header__overlay {
+  transition: opacity var(--m-duration-menu) ease, visibility var(--m-duration-menu);
+}
+
+.m-menu__link--main::after {
+  width: calc(100% - var(--main-link-px) * 2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--m-duration-menu) var(--m-ease-out);
+}
+
+.m-menu__item:hover > .m-menu__link--main::after {
+  transform: scaleX(1);
+}
+
+.m-menu__item--active .m-mega-menu__container {
+  animation: none;
+}
+
+.m-menu__item--mega .m-mega-menu,
+.m-menu__item--dropdown .m-mega-menu,
+.m-menu__item--dropdown .m-mega-menu__column {
+  transition: opacity var(--m-duration-menu) ease, transform var(--m-duration-menu) var(--m-ease-out),
+    visibility var(--m-duration-menu);
+}
+
+.m-menu__item--dropdown .m-mega-menu {
+  transform: translateY(6px);
+}
+
+.m-menu__item--dropdown .m-mega-menu__column {
+  transform: translateX(6px);
+}
+
+.m-menu__item--mega .m-mega-menu__container {
+  transform: translateY(6px);
+  transition: transform var(--m-duration-menu) var(--m-ease-out);
+}
+
+.m-menu__item--mega.m-menu__item--active .m-mega-menu__container {
+  transform: none;
+}
+
+.m-menu-drawer {
+  transition: visibility 0s var(--m-duration-slide);
+}
+
+.m-menu-drawer.open, .m-menu-drawer.open .m-menu-drawer__backdrop {
+  transition-delay: 0s;
+}
+
+.m-menu-drawer__backdrop {
+  transition: background-color var(--m-duration-slide) ease;
+}
+
+.m-menu-drawer__wrapper, .m-menu-drawer.open .m-megamenu-mobile {
+  transition: transform var(--m-duration-slide) var(--m-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-header__wrapper, .m-header header, .m-header__bg, .m-header__dropdown-bg, .m-header__overlay,
+  .m-menu__link--main::after, .m-menu__item--mega .m-mega-menu__container,
+  .m-menu__item--mega .m-mega-menu, .m-menu__item--dropdown .m-mega-menu,
+  .m-menu__item--dropdown .m-mega-menu__column, .m-mega-banner .m-image,
+  .m-menu-drawer, .m-menu-drawer__wrapper, .m-menu-drawer__backdrop,
+  .m-menu-drawer.open .m-megamenu-mobile, .m-header .m-hamburger-box .m-hamburger-box__inner,
+  .m-header .m-hamburger-box .m-hamburger-box__inner::before,
+  .m-header .m-hamburger-box .m-hamburger-box__inner::after {
+    transition: none;
+  }
+
+  .m-mega-banner:hover .m-image {
+    transform: none;
+  }
+}

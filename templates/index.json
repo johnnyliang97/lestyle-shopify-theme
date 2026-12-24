@@ -241,7 +241,7 @@
         "container": "w-full",
         "aria_label": "Link ticker",
         "direction": "left",
-        "speed": 80,
+        "speed": 45,
         "item_gap": 120,
         "item_gap_mobile": 60,
         "text_size": 12,

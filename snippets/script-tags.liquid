@@ -3,42 +3,15 @@
     window.__sfWindowLoaded = true;
   });
 
-  var fader = document.querySelector('.m-page-transition');
-  function __fadeInPage() {
-    if (!window.AnimationEvent || !fader) return;
-
-    let ignore_beforeunload = false;
-
-    document.querySelectorAll('a[href^=mailto], a[href^=tel]').forEach((link) => {
-      link.addEventListener('click', () => {
-        ignore_beforeunload = true;
-      });
-    });
-
-    // Page transition
-    window.addEventListener('beforeunload', () => {
-      if (!ignore_beforeunload) fader.classList.add('fade-in');
-    });
-    window.addEventListener('DOMContentLoaded', () => {
-      document.documentElement.classList.remove('m:overflow-hidden');
-      document.body.classList.remove('m:overflow-hidden');
-
-      // fader.classList.remove('fade-in')
-      setTimeout(() => {
-        fader.classList.add('fade-out');
-      }, 300);
-
+  const pageTransition = document.querySelector('.m-page-transition');
+  if (pageTransition) {
+    if (!pageTransition.classList.contains('m-page-transition--design-mode')) {
+      pageTransition.classList.add('fade-out');
+    }
+    document.addEventListener('DOMContentLoaded', () => {
       document.dispatchEvent(new CustomEvent('page:loaded'));
-    });
-    window.addEventListener('pageshow', (event) => {
-      // Removes unload class when returning to page via history
-      if (event.persisted) {
-        fader.classList.remove('fade-in');
-        // fader.classList.add('fade-out')
-      }
-    });
+    }, { once: true });
   }
-  __fadeInPage();
 
   // Lazyload background image
   function addIntersectionObserver(classSelector, newClass = '') {
@@ -72,7 +45,8 @@
   // Init scroll top
   function __scrollToTop(element, callback) {
     if (!element) element = document.querySelector('#scroll-to-top-target');
-    element.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    element.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'nearest' });
     if (callback) callback();
   }
 
@@ -80,10 +54,9 @@
     const scrollTopButton = document.querySelector('#scroll-to-top-button');
     if (scrollTopButton) {
       scrollTopButton.addEventListener('click', () => __scrollToTop());
-      window.addEventListener('scroll', function () {
-        const method = window.scrollY > 100 ? 'add' : 'remove';
-        scrollTopButton.classList[method]('is-show');
-      });
+      const updateVisibility = () => scrollTopButton.classList.toggle('is-show', window.scrollY > 100);
+      updateVisibility();
+      window.addEventListener('scroll', updateVisibility, { passive: true });
     }
   }
 

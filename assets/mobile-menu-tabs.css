@@ -18,7 +18,7 @@
   font-size: 15px;
   text-transform: uppercase;
   line-height: 20px;
-  transition: all .2s ease;
+  transition: color var(--m-duration-quick) ease, background-color var(--m-duration-quick) ease;
   cursor: pointer;
   min-height: 50px;
 }
@@ -31,7 +31,7 @@
 }
 .m-mobile-panel {
   display: none;
-  animation: m-drawer-fade .2s ease;
+  animation: m-drawer-fade var(--m-duration-quick) var(--m-ease-out);
 }
 .m-mobile-panel.is-active {
   display: block;
@@ -75,4 +75,10 @@
 @keyframes m-drawer-fade {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-mobile-tab { transition: none; }
+  .m-mobile-panel { animation: none; }
+  [data-outlet-tabs] .m-mobile-tab[data-tab="main-store"]:hover { transform: none; }
 }

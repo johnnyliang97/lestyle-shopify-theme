@@ -21,7 +21,6 @@ class Megamenu {
     this.sliders = {};
     this.open = false;
     this.container = container;
-    this.transitionDuration = 0;
     this.domNodes = queryDomNodes(this.selectors);
     this.menuData = [...this.domNodes.desktopMenuItems].map((item) => {
       const header = item.closest("header");
@@ -41,7 +40,6 @@ class Megamenu {
       } else {
         this.openMenu();
       }
-      this.domNodes.hamburgerButtons.classList.toggle("active");
     });
     this.domNodes.backDrop.addEventListener("click", (e) => {
       this.closeMenu();
@@ -165,6 +163,7 @@ class Megamenu {
   openMenu() {
     this.setMenuHeight();
     document.documentElement.classList.add("prevent-scroll");
+    this.domNodes.hamburgerButtons.classList.add("active");
     this.domNodes.menuDrawer.classList.add("open");
     this.domNodes.headerMobile.classList.add("header-drawer-open");
     this.open = true;
@@ -173,17 +172,12 @@ class Megamenu {
   closeMenu() {
     const { menuDrawer, menu, megaMenuMobile, hamburgerButtons } = this.domNodes;
 
-    setTimeout(() => {
-      megaMenuMobile.forEach((container) => {
-        container.classList.remove("open");
-      });
-      menu && menu.classList.remove("m-submenu-open", "m-submenu-open--level-1", "m-submenu-open--level-2");
-      menuDrawer.classList.remove("open");
-      document.documentElement.classList.remove("prevent-scroll");
-      this.domNodes.headerMobile.classList.remove("header-drawer-open");
-      hamburgerButtons.classList.remove("active");
-      // Close search
-    }, this.transitionDuration);
+    megaMenuMobile.forEach((container) => container.classList.remove("open"));
+    menu && menu.classList.remove("m-submenu-open", "m-submenu-open--level-1", "m-submenu-open--level-2");
+    menuDrawer.classList.remove("open");
+    MinimogTheme.releaseOverlayScroll();
+    this.domNodes.headerMobile.classList.remove("header-drawer-open");
+    hamburgerButtons.classList.remove("active");
     this.open = false;
   }
 
