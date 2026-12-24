@@ -9,30 +9,31 @@
  */
 {
   "sections": {
-    "promotion_countdown_timer_Q6WpDW": {
+    "promotion_countdown_timer_bjYDq6": {
       "type": "promotion-countdown-timer",
       "blocks": {
-        "text_yUP9KE": {
+        "text_MXhbmx": {
           "type": "text",
           "settings": {
             "text_alignment": "left",
-            "subheading": "30% - 50% off everything*",
+            "subheading": "20% - 50% off everything*",
             "subheading_size": "h5",
-            "heading": "BLACK FRIDAY",
+            "heading": "BOXING DAY",
             "heading_size": "h2",
-            "text": "<p>Shop our <strong>BIGGEST SALE</strong> of the year</p>"
+            "text": "<p>6 days only sale</p>"
           }
         },
-        "countdown_G9V6qf": {
+        "countdown_MayHeG": {
           "type": "countdown",
           "settings": {
             "text_alignment": "center",
-            "time": "2026-11-30 23:59:00",
+            "time": "2026-12-31 23:59:00",
             "countdown_size": 36
           }
         },
-        "button_jVjieL": {
+        "button_YCEMTV": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "text_alignment": "right",
             "button_label": "Shop Now",
@@ -43,17 +44,16 @@
         }
       },
       "block_order": [
-        "text_yUP9KE",
-        "countdown_G9V6qf",
-        "button_jVjieL"
+        "text_MXhbmx",
+        "countdown_MayHeG",
+        "button_YCEMTV"
       ],
-      "disabled": true,
       "name": "Promotion countdown timer",
       "settings": {
         "container": "container-fluid",
-        "color_scheme": "badge-new",
+        "color_scheme": "scheme-cee058e4-58e3-46aa-9af9-219dadc79066",
         "background_in_container": false,
-        "background_image": "shopify://shop_images/black-friday-banner-26_1.webp",
+        "background_image": "shopify://shop_images/boxing-day-26-hyperbloom-gradient-bg_Medium_1.webp",
         "overlay_color": "#000000",
         "overlay_opacity": 0,
         "padding_top": 50,
@@ -883,7 +883,7 @@
     }
   },
   "order": [
-    "promotion_countdown_timer_Q6WpDW",
+    "promotion_countdown_timer_bjYDq6",
     "dynamic_tabbed_content_rqLHh3",
     "link_ticker_bFDXYi",
     "empty_space_HWbjTK",

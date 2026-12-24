@@ -29,12 +29,66 @@
         "subheader_size": "text-small",
         "button_text": "",
         "button_link": "",
+        "custom_button_typography": false,
         "button_font_size": 14,
         "button_bg_color": "#ffffff",
         "button_text_color": "#000000",
         "button_border_color": "#ffffff",
         "padding_top": 36,
         "padding_bottom": 36
+      }
+    },
+    "promotion_countdown_timer_PLAdQP": {
+      "type": "promotion-countdown-timer",
+      "blocks": {
+        "text_zUjBbH": {
+          "type": "text",
+          "settings": {
+            "text_alignment": "left",
+            "subheading": "20% - 50% off everything*",
+            "subheading_size": "h5",
+            "heading": "BOXING DAY",
+            "heading_size": "h2",
+            "text": "<p>6 days only sale</p>"
+          }
+        },
+        "countdown_CgeP47": {
+          "type": "countdown",
+          "settings": {
+            "text_alignment": "center",
+            "time": "2026-12-31 23:59:00",
+            "countdown_size": 36
+          }
+        },
+        "button_FE4Up9": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "text_alignment": "right",
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/lestyle",
+            "button_style": "m-button--primary",
+            "button_size": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_zUjBbH",
+        "countdown_CgeP47",
+        "button_FE4Up9"
+      ],
+      "name": "Promotion countdown timer",
+      "settings": {
+        "container": "container-fluid",
+        "color_scheme": "scheme-cee058e4-58e3-46aa-9af9-219dadc79066",
+        "background_in_container": false,
+        "background_image": "shopify://shop_images/boxing-day-26-hyperbloom-gradient-bg_Medium_1.webp",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "custom_class": "",
+        "animations": "inherit"
       }
     },
     "collection-header": {
@@ -132,6 +186,7 @@
   },
   "order": [
     "small_banner_jgiHwQ",
+    "promotion_countdown_timer_PLAdQP",
     "collection-header",
     "main"
   ]
