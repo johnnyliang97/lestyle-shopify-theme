@@ -4,6 +4,10 @@
   assign feature_video = post.metafields.custom.featured_video.value
   assign cover = post.image | default: section.settings.fallback_image
   assign summary = post.excerpt_or_content | strip_html | strip | truncatewords: 28, '…'
+  assign container = section.settings.container | replace: 'w-full', 'container-full'
+  assign heading_size = section.settings.text_size | replace: 'small', 'h3' | replace: 'medium', 'h2' | replace: 'large', 'h1'
+  assign subtext_size = section.settings.text_size | replace: 'small', 'h6' | replace: 'medium', 'h6' | replace: 'large', 'h5'
+
   assign loading = 'lazy'
   if section.index == 1
     assign loading = 'eager'
@@ -11,9 +15,9 @@
 -%}
 
 {%- if post != blank or request.design_mode -%}
-  <article class="ls-latest" aria-labelledby="LatestPost-{{ section.id }}">
+  {%- capture media -%}
     {%- if feature_video.media_type == 'video' -%}
-      <ls-post-video class="ls-latest__media">
+      <ls-post-video class="ls-latest__media m:blocks-radius">
         {{
           feature_video
           | video_tag:
@@ -33,52 +37,81 @@
         </button>
       </ls-post-video>
     {%- elsif cover != blank -%}
-      <div class="ls-latest__media">
+      <div class="ls-latest__media m:blocks-radius">
         {{
           cover
           | image_url: width: 2000
           | image_tag:
             widths: '360, 480, 640, 750, 960, 1200, 1500, 1800, 2000',
-            sizes: '(min-width: 750px) 50vw, 100vw',
+            sizes: '(min-width: 768px) 50vw, 100vw',
             loading: loading
         }}
       </div>
     {%- elsif post == blank -%}
-      <div class="ls-latest__media">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+      <div class="ls-latest__media m:blocks-radius">{{ 'lifestyle-1' | placeholder_svg_tag: 'm-placeholder-svg' }}</div>
     {%- endif -%}
-
-    <div class="ls-latest__copy">
-      <p class="ls-latest__label">{{ source_blog.title | default: 'Journal' | escape }}</p>
-      <h2 class="ls-latest__title" id="LatestPost-{{ section.id }}">
-        {{ post.title | default: 'Latest blog post' | escape }}
-      </h2>
-      {%- if post == blank -%}
-        <p class="ls-latest__summary">Select a blog with a published post to preview your latest story.</p>
-        <span class="ls-latest__cta">FIND OUT MORE</span>
-      {%- else -%}
-        {%- if summary != blank -%}
-          <p class="ls-latest__summary">{{ summary | escape_once }}</p>
+  {%- endcapture -%}
+  <article
+    class="m-section m-image-with-text m-gradient m-color-{{ section.settings.color_scheme }}"
+    aria-labelledby="LatestPost-{{ section.id }}"
+    style="
+      --section-padding-top: {{ section.settings.padding_top }}px;
+      --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+      --column-gap: {{ section.settings.item_gap }}px;
+      --column-gap-mobile: {{ section.settings.item_gap_mobile }}px;
+      --row-gap-mobile: {{ section.settings.item_gap_mobile }}px;
+    "
+  >
+    <div class="{{ container }} m-section-my m-section-py">
+      <div class="m-image-with-text__inner m:flex m:flex-wrap">
+        {%- if media != blank -%}
+          <div class="m-image-with-text__image m:column m:w-full md:m:w-1/2">
+            {{ media }}
+          </div>
         {%- endif -%}
-        <a class="ls-latest__cta" href="{{ post.url }}" aria-label="Find out more: {{ post.title | escape }}">
-          FIND OUT MORE
-        </a>
-      {%- endif -%}
+        <div class="m-image-with-text__content m:column m:w-full{% if media != blank %} md:m:w-1/2{% endif %}">
+          <div class="m-content-box m-richtext m-richtext--{{ section.settings.text_size }} m:w-full m:text-{{ section.settings.content_alignment }}">
+            <p class="m-richtext__subtitle m-content-box__subheading {{ subtext_size }}">
+              {{ source_blog.title | default: 'Journal' | escape }}
+            </p>
+            <h2 class="m-richtext__title m-content-box__heading {{ heading_size }}" id="LatestPost-{{ section.id }}">
+              {{ post.title | default: 'Latest blog post' | escape }}
+            </h2>
+            {%- if post == blank or summary != blank -%}
+              <div class="m-richtext__description rte m-content-box__description {{ subtext_size }}">
+                {%- if post == blank -%}
+                  <p>Select a blog with a published post to preview your latest story.</p>
+                {%- else -%}
+                  <p>{{ summary | escape_once }}</p>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+            <div class="m-richtext__button">
+              <a
+                class="m-button {{ section.settings.button_style }} {{ section.settings.button_size }}"
+                {% if post != blank %}
+                  href="{{ post.url }}"
+                  aria-label="Find out more: {{ post.title | escape }}"
+                {% else %}
+                  aria-disabled="true"
+                {% endif %}
+              >
+                FIND OUT MORE
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </article>
 {%- endif -%}
 
 {% stylesheet %}
-  .ls-latest {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    background: #fff;
-    color: #0a0a0a;
-    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-  }
-
   .ls-latest__media {
     position: relative;
-    background: #f5f4f2;
+    display: block;
+    height: 100%;
+    overflow: hidden;
   }
 
   .ls-latest__media::before {
@@ -96,65 +129,6 @@
     object-fit: cover;
   }
 
-  .ls-latest__copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 60px clamp(40px, 8.72vw, 80px);
-    overflow-wrap: anywhere;
-  }
-
-  .ls-latest__copy:only-child {
-    grid-column: 1 / -1;
-    width: min(100%, 760px);
-    margin-inline: auto;
-  }
-
-  .ls-latest__label {
-    margin: 0 0 40px;
-    font-size: 10px;
-    line-height: 1.4;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-  }
-
-  .ls-latest__title {
-    margin: 0;
-    color: inherit;
-    font: 400 clamp(32px, 4.1vw, 60px)/1.1 Baskerville, "Times New Roman", serif;
-    letter-spacing: normal;
-    text-transform: none;
-    text-wrap: balance;
-  }
-
-  .ls-latest__summary {
-    margin: 36px 0 0;
-    color: #555;
-    font-size: 14px;
-    line-height: 1.65;
-    letter-spacing: .01em;
-  }
-
-  .ls-latest__cta {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: 32px;
-    padding: 12px 32px;
-    background: #0a0a0a;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: .2em;
-    line-height: 1.4;
-    text-decoration: none;
-  }
-
-  .ls-latest__cta:is(:hover, :focus-visible) {
-    background: #303030;
-    color: #fff;
-  }
-
   .ls-latest__toggle {
     position: absolute;
     right: 16px;
@@ -162,7 +136,6 @@
     width: 44px;
     height: 44px;
     border: 0;
-    border-radius: 50%;
     color: #fff;
     background: rgb(0 0 0 / 55%);
     cursor: pointer;
@@ -172,22 +145,9 @@
   .ls-latest__toggle:not(.is-playing) .ls-latest__pause,
   .ls-latest__toggle.is-playing .ls-latest__play { display: none; }
 
-  .ls-latest :is(a, button):focus-visible {
-    outline: 2px solid #0a0a0a;
-    outline-offset: 3px;
-    box-shadow: 0 0 0 3px white;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .ls-latest__cta { transition: background-color var(--m-duration-quick, 180ms) ease; }
-  }
-
-  @media (max-width: 749px) {
-    .ls-latest { grid-template-columns: minmax(0, 1fr); }
-    .ls-latest__copy { padding: 40px 24px 48px; }
-    .ls-latest__label { margin-bottom: 24px; }
-    .ls-latest__summary { margin-top: 20px; }
-    .ls-latest__cta { margin-top: 24px; }
+  .ls-latest__toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
   }
 {% endstylesheet %}
 
@@ -252,7 +212,12 @@
 {% schema %}
 {
   "name": "Latest blog post",
-  "disabled_on": { "groups": ["header", "footer"] },
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
   "settings": [
     {
       "type": "blog",
@@ -265,8 +230,173 @@
       "id": "fallback_image",
       "label": "Fallback image",
       "info": "Used only if the latest post has no video or featured image."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container type",
+      "default": "container-fluid",
+      "options": [
+        {
+          "value": "container-fluid",
+          "label": "Default"
+        },
+        {
+          "value": "w-full",
+          "label": "Full width"
+        },
+        {
+          "value": "container",
+          "label": "Use container box"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme"
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "label": "Column gap",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "item_gap_mobile",
+      "label": "Column gap on mobile",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "Text size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Text alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "m-button--primary",
+          "label": "Primary button"
+        },
+        {
+          "value": "m-button--secondary",
+          "label": "Secondary button"
+        },
+        {
+          "value": "m-button--white",
+          "label": "White button"
+        },
+        {
+          "value": "m-button--link",
+          "label": "Underline button"
+        }
+      ],
+      "default": "m-button--primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "Button size",
+      "options": [
+        {
+          "value": "m-button--small",
+          "label": "Button small"
+        },
+        {
+          "value": "",
+          "label": "Button medium"
+        },
+        {
+          "value": "m-button--large",
+          "label": "Button large"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
     }
   ],
-  "presets": [{ "name": "Latest blog post" }]
+  "presets": [
+    {
+      "name": "Latest blog post"
+    }
+  ]
 }
 {% endschema %}
