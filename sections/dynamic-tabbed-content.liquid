@@ -202,7 +202,7 @@
     #m-section--{{ section.id }} .dtc__list:not(:has(:focus-visible)) .dtc__tab {
       position: sticky;
       top: 0;
-      top: min(0px, 100svh - 100vw);
+      top: min(0px, 100svh - 125vw);
       background-color: rgb(var(--color-background, 255, 255, 255));
     }
   }
@@ -224,7 +224,7 @@
     #m-section--{{ section.id }} .dtc__panel {
       height: auto;
       min-height: 0;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 5;
     }
 
     #m-section--{{ section.id }} .dtc__panel::before {
