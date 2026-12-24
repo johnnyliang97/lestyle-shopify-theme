@@ -86,7 +86,7 @@
   {%- capture sale_button -%}
     <button
       type="button"
-      class="m-collection-sale-toggle"
+      class="m-button m-button--secondary m-collection-sale-toggle"
       data-sale-filter-toggle
       data-filter-param="filter.p.tag"
       data-filter-value="Sale"
@@ -103,7 +103,7 @@
     {%- endif -%}
     <button
       type="button"
-      class="m-collection-sale-toggle m-collection-tag-toggle m-collection-gender-toggle"
+      class="m-button m-button--secondary m-collection-sale-toggle"
       data-tag-filter-toggle
       data-filter-param="{{ value.param_name | escape }}"
       data-filter-value="{{ value.value | escape }}"
@@ -130,7 +130,7 @@
     {%- endif -%}
     <button
       type="button"
-      class="m-collection-sale-toggle m-collection-tag-toggle"
+      class="m-button m-button--secondary m-collection-sale-toggle"
       data-tag-filter-toggle
       data-filter-param="{{ value.param_name | escape }}"
       data-filter-value="{{ value.value | escape }}"
