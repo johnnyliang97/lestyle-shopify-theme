@@ -535,6 +535,7 @@
     "latest_blog_post_znM7Na": {
       "type": "latest-blog-post",
       "custom_css": [
+        "@media (max-width: 767px) {.ls-latest__media {width: 100vw; margin-inline: calc(50% - 50vw);}}",
         "@media (min-width: 768px) {.m-section-py {padding-bottom: 0;}}"
       ],
       "name": "Latest blog post",
