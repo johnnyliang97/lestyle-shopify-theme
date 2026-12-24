@@ -33,14 +33,15 @@
     justify-content: center;
     text-decoration: none;
     width: 100%;
-    height: {{ section.settings.button_height }}px;
+    min-height: {{ section.settings.button_height }}px;
     color: {{ section.settings.button_text_color }};
-    font-size: {{ section.settings.button_font_size }}px;
-    font-weight: {{ section.settings.button_font_weight }};
+    {% if section.settings.custom_button_typography %}
+      --font-btn-size: {{ section.settings.button_font_size }}px;
+      --font-btn-weight: {{ section.settings.button_font_weight }};
+    {% endif %}
     background-size: cover;
     background-position: center;
     border-radius: {{ section.settings.button_border_radius }}px;
-    transition: opacity 0.3s ease;
     text-align: center;
     padding: 0 10px;
     box-sizing: border-box;
@@ -50,7 +51,6 @@
   }
 
   .rect-button-{{ section.id }}:hover {
-    opacity: 0.8;
     color: {{ section.settings.button_text_color }};
   }
 {%- endstyle -%}
@@ -95,7 +95,7 @@
               {% endif %}
            }
         {%- endstyle -%}
-        <a href="{{ block.settings.link }}" class="rect-button-{{ section.id }} rect-button-{{ block.id }}" {{ block.shopify_attributes }}>
+        <a href="{{ block.settings.link }}" class="m-cta rect-button-{{ section.id }} rect-button-{{ block.id }}" {{ block.shopify_attributes }}>
           {{ block.settings.label }}
         </a>
       {%- endfor -%}

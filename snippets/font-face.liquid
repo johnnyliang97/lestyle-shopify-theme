@@ -5,6 +5,7 @@
   assign base_font = settings.type_base_font
   assign base_font_bolder = base_font | font_modify: 'weight', 'bolder'
   assign base_font_bold = base_font | font_modify: 'weight', 'bold'
+  assign button_font = base_font | font_modify: 'weight', settings.btn_weight
   assign base_font_italic = base_font | font_modify: 'style', 'italic'
   assign base_font_bold_italic = base_font_bold | font_modify: 'style', 'italic'
   assign use_custom_font_heading = settings.use_custom_font_heading
@@ -93,6 +94,9 @@
 {{ base_font | font_face: font_display: 'swap' }}
 {{ base_font_bold | font_face: font_display: 'swap' }}
 {{ base_font_bolder | font_face: font_display: 'swap' }}
+{% if button_font and button_font.weight != base_font.weight and button_font.weight != base_font_bold.weight and button_font.weight != base_font_bolder.weight %}
+  {{ button_font | font_face: font_display: 'swap' }}
+{% endif %}
 {{ base_font_italic | font_face: font_display: 'swap' }}
 {{ base_font_bold_italic | font_face: font_display: 'swap' }}
 :root {

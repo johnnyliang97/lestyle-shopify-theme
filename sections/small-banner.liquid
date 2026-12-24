@@ -103,15 +103,10 @@
     background-color: {{ section.settings.button_bg_color }};
     color: {{ section.settings.button_text_color }};
     text-decoration: none;
-    border-radius: 4px;
-    font-weight: 600;
-    transition: opacity 0.3s ease;
     border: 1px solid {{ section.settings.button_border_color }};
-    font-size: {{ section.settings.button_font_size }}px;
-  }
-
-  .small-banner-{{ section.id }} .small-banner-btn:hover {
-    opacity: 0.8;
+    {% if section.settings.custom_button_typography %}
+      --font-btn-size: {{ section.settings.button_font_size }}px;
+    {% endif %}
   }
 {%- endstyle -%}
 

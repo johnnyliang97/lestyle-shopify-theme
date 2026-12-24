@@ -51,12 +51,15 @@
       justify-content: {{ section.settings.content_alignment }};
   }
 
-  .split-banner-{{ section.id }} .split-banner-buttons a {
-      padding: 8px 16px !important;
-      font-size: {{ section.settings.button_font_size }}px !important;
-      font-weight: {{ section.settings.button_font_weight }} !important;
-      line-height: 1.2 !important;
-      border-radius: 8px !important;
+  .split-banner-{{ section.id }} .split-banner-buttons {
+    {% if section.settings.custom_button_typography %}
+      --font-btn-size: {{ section.settings.button_font_size }}px;
+      --font-btn-weight: {{ section.settings.button_font_weight }};
+    {% endif %}
+  }
+
+  .split-banner-{{ section.id }} .split-banner-buttons .m-button:not(.m-button--link) {
+    padding: 10px 16px;
   }
 
   .split-banner-{{ section.id }} .split-banner-title-image {
