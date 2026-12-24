@@ -1,4 +1,6 @@
-{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{% if section.settings.show_related_articles or section.settings.sidebar_show %}
+  {{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{% endif %}
 {{ 'article.css' | asset_url | stylesheet_tag }}
 
 {% liquid
@@ -37,54 +39,70 @@
 
 <section data-section-type="article-template" data-section-id="{{ section.id }}" class="{{ article_class }}">
   <div class="{{ container }}">
-    <div class="m-row{% if animated %} m-scroll-trigger animate--{{ animation_effect }}{% endif %}">
+    <div class="m-row">
       <div class="m-article__wrapper">
         {% if section.settings.blog_show_breadcrumb %}
           {% render 'breadcrumb', justify: 'center' %}
         {% endif %}
-        {%- if design == 'layout2' and article.image -%}
-          <div class="m-article__feature-image m:blocks-radius">
-            {% render 'responsive-image', image: article.image, image_class: 'w-full' %}
-          </div>
-        {%- endif -%}
-        <div role="article" class="m-article__inner">
-          <article>
+        {% liquid
+          assign split_header = false
+          assign image_sizes = '(min-width: 1110px) 1080px, calc(100vw - 30px)'
+          if design == 'layout2' and article.image and article.image.aspect_ratio < 1.4
+            assign split_header = true
+            assign image_sizes = '(min-width: 1110px) 486px, (min-width: 768px) 45vw, (min-width: 510px) 480px, calc(100vw - 30px)'
+          endif
+        %}
+        {% if article.image %}
+          {% capture feature_image %}
+            <div class="m-article__cover m:blocks-radius">
+              {{
+                article.image
+                | image_url: width: 2160
+                | image_tag:
+                  widths: '320, 480, 640, 768, 960, 1080, 1440, 1620, 1920, 2160',
+                  sizes: image_sizes,
+                  loading: 'eager',
+                  fetchpriority: 'high'
+              }}
+            </div>
+          {% endcapture %}
+        {% endif %}
+        <article class="m-article__inner" aria-labelledby="ArticleTitle-{{ section.id }}">
+          <header class="m-article__masthead{% if split_header %} m-article__masthead--split{% endif %}">
+            {% if design == 'layout2' %}{{ feature_image }}{% endif %}
             <div class="m-article__header m:text-center">
-              <a class="m-article__blog" href="{{ blog.url }}">{{ blog.title }}</a>
-              <h1 class="m-article__title">{{ article.title }}</h1>
+              <a class="m-article__blog" href="{{ blog.url }}">{{ blog.title | escape }}</a>
+              <h1 id="ArticleTitle-{{ section.id }}" class="m-article__title">{{ article.title | escape }}</h1>
               {% if section.settings.blog_show_author or section.settings.blog_show_date %}
                 <div class="m-article__meta">
                   {% if section.settings.blog_show_author %}
                     {{ 'blogs.article.by_author' | t }}
-                    <span>{{ article.author }}</span>
+                    <span>{{ article.author | escape }}</span>
                   {% endif %}
                   {% if section.settings.blog_show_date %}
                     {% if section.settings.blog_show_author %}{{ 'blogs.article.posted_in' | t }}{% endif %}
-                    <span>{{ article.published_at | date: '%b %d, %Y' }}</span>
+                    <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%b %d, %Y' }}</time>
                   {% endif %}
                 </div>
               {% endif %}
             </div>
+            {% if design == 'layout1' %}{{ feature_image }}{% endif %}
+          </header>
 
-            {%- if design == 'layout1' and article.image -%}
-              <div class="m-article__feature-image m:blocks-radius">
-                {% render 'responsive-image', image: article.image, image_class: 'w-full' %}
-              </div>
-            {%- endif -%}
-
+          <div class="m-article__body">
             {% if article.content != blank %}
               <div class="m-article__content rte">
                 {{ article.content }}
               </div>
             {% endif %}
 
-            {%- if section.settings.blog_show_social or section.settings.blog_show_tags -%}
+            {%- if section.settings.blog_show_social or section.settings.blog_show_tags and article.tags.size > 0 -%}
               <div class="m-article__footer">
                 {% if article.tags.size > 0 and section.settings.blog_show_tags %}
                   <div class="m-article-tags">
                     <span class="m-article-tags__heading">{{ 'blogs.article.tags' | t }}</span>
                     {% for tag in article.tags %}
-                      <a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>
+                      <a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag | escape }}</a>
                       {%- unless forloop.last %},{% endunless %}
                     {% endfor %}
                   </div>
@@ -96,64 +114,53 @@
               </div>
             {% endif %}
 
-            {%- comment -%}Navigation{%- endcomment -%}
-            {% liquid
-              assign article_navigation_class = 'm-article-navigation'
-
-              if blog.previous_article != null and blog.next_article != null
-                assign article_navigation_class = article_navigation_class | append: ' m-article-navigation--full m:justify-between'
-              elsif blog.previous_article != null
-                assign article_navigation_class = article_navigation_class | append: ' m:justify-start'
-              else
-                assign article_navigation_class = article_navigation_class | append: ' m:justify-end'
-              endif
-            %}
-            <div class="{{ article_navigation_class }}">
-              {% if blog.previous_article != null %}
-                <a href="{{ blog.previous_article.url }}" class="m-article-navigation__prev">
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"></path>
-                  </svg>
-                  <div class="m-article-navigation__inner">
-                    <div class="m-article-navigation__label">{{ 'blogs.article.previous_post' | t }}</div>
-                    <div class="m-article-navigation__article-title">{{ blog.previous_article.title }}</div>
-                  </div>
-                </a>
-              {% endif %}
-              {% if blog.next_article != null %}
-                <a href="{{ blog.next_article.url }}" class="m-article-navigation__next">
-                  <div class="m-article-navigation__inner m:text-right">
-                    <div class="m-article-navigation__label">{{ 'blogs.article.next_post' | t }}</div>
-                    <div class="m-article-navigation__article-title">{{ blog.next_article.title }}</div>
-                  </div>
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                  </svg>
-                </a>
-              {% endif %}
-            </div>
+            {% if blog.previous_article or blog.next_article %}
+              <nav class="m-article-navigation" aria-label="{{ blog.title | escape }}">
+                {% if blog.previous_article != null %}
+                  <a href="{{ blog.previous_article.url }}" rel="prev" class="m-article-navigation__prev">
+                    <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"></path>
+                    </svg>
+                    <div class="m-article-navigation__inner">
+                      <div class="m-article-navigation__label">{{ 'blogs.article.previous_post' | t }}</div>
+                      <div class="m-article-navigation__article-title">{{ blog.previous_article.title | escape }}</div>
+                    </div>
+                  </a>
+                {% endif %}
+                {% if blog.next_article != null %}
+                  <a href="{{ blog.next_article.url }}" rel="next" class="m-article-navigation__next">
+                    <div class="m-article-navigation__inner m:text-right">
+                      <div class="m-article-navigation__label">{{ 'blogs.article.next_post' | t }}</div>
+                      <div class="m-article-navigation__article-title">{{ blog.next_article.title | escape }}</div>
+                    </div>
+                    <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </a>
+                {% endif %}
+              </nav>
+            {% endif %}
 
             {%- comment -%}Related Posts{%- endcomment -%}
-            {% if section.settings.show_related_articles %}
+            {% if section.settings.show_related_articles and blog.articles_count > 1 %}
               <div class="m-related-posts">
-                <h3 class="m-related-posts__heading">{{ 'blogs.article.related_title' | t }}</h3>
+                <h2 class="m-related-posts__heading">{{ 'blogs.article.related_title' | t }}</h2>
                 <div class="m-related-posts__wrapper m-mixed-layout m-mixed-layout--mobile-scroll">
                   <div class="m-mixed-layout__inner m:grid m:grid-2-cols md:m:grid-3-cols">
                     {% liquid
-                      assign currentID = article.id
                       assign counter = 0
 
-                      for article in blog.articles limit: 4
-                        if counter > 3
+                      for related_article in blog.articles limit: 4
+                        if counter >= 3
                           break
                         endif
 
-                        if article.id == currentID
+                        if related_article.id == article.id
                           continue
                         endif
 
                         echo '<div class="m:column">'
-                        render 'article-card', article: article, view: 'grid', content_align: section.settings.article_align_content, article_show_date: section.settings.article_show_date, article_show_tags: section.settings.article_show_tags, article_show_excerpt: section.settings.article_show_excerpt, article_show_button: section.settings.article_show_button, animated: animated, animation_effect: animation_effect
+                        render 'article-card', article: related_article, view: 'grid', content_align: section.settings.article_align_content, article_show_date: section.settings.article_show_date, article_show_tags: section.settings.article_show_tags, article_show_excerpt: section.settings.article_show_excerpt, article_show_button: section.settings.article_show_button, animated: animated, animation_effect: animation_effect
                         echo '</div>'
                         assign counter = counter | plus: 1
                       endfor
@@ -193,9 +200,9 @@
 
               {% if number_of_comments > 0 %}
                 <div class="m-comment-section">
-                  <h3 class="m-comment-section__heading">
+                  <h2 class="m-comment-section__heading">
                     {{ 'blogs.comments.comments_with_count' | t: count: number_of_comments }}
-                  </h3>
+                  </h2>
                   {% paginate article.comments by 5 %}
                     <div id="m-comments" class="m-comment-section__wrapper">
                       {% if comment and comment.status and comment.id != blank and paginate.current_page == 1 %}
@@ -253,7 +260,7 @@
               <div class="m-comment-form" id="m-leave-comment">
                 {% form 'new_comment', article %}
                   <div class="m-comment-form__header m:text-center">
-                    <h3 class="m-comment-form__heading">{{ 'blogs.comments.title' | t }}</h3>
+                    <h2 class="m-comment-form__heading">{{ 'blogs.comments.title' | t }}</h2>
                     <p class="m-comment-form__text">{{ 'blogs.comments.sub_title' | t }}</p>
                   </div>
 
@@ -331,8 +338,8 @@
                 {% endform %}
               </div>
             {%- endif -%}
-          </article>
-        </div>
+          </div>
+        </article>
       </div>
 
       {% if show_sidebar %}
@@ -350,7 +357,7 @@
     "articleBody": {{ article.content | strip_html | json }},
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": {{ shop.url | append: page.url | json }}
+      "@id": {{ canonical_url | json }}
     },
     "headline": {{ article.title | json }},
     {% if article.excerpt != blank %}
@@ -359,7 +366,7 @@
     {% if article.image %}
   {% assign image_size = article.image.width %}
       "image": [
-        {{ article | image_url: width: image_size | prepend: "https:" | json }}
+        {{ article.image | image_url: width: image_size | prepend: "https:" | json }}
       ],
     {% endif %}
     "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
