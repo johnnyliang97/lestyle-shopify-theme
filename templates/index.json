@@ -731,7 +731,7 @@
         "16225125199f82d8fe-0": {
           "type": "iconbox",
           "settings": {
-            "card_color_scheme": "",
+            "card_color_scheme": "footer",
             "image_by_url": "https://www.svgrepo.com/show/352446/shipping-fast.svg",
             "title": "Free Express Shipping*",
             "description": "<p>Australia-wide and international shipping available on eligible orders*</p>",
@@ -745,7 +745,7 @@
         "16225125199f82d8fe-1": {
           "type": "iconbox",
           "settings": {
-            "card_color_scheme": "",
+            "card_color_scheme": "footer",
             "image": "shopify://shop_images/circle-check-solid-full.svg",
             "image_by_url": "",
             "title": "100% Authentic",
@@ -760,7 +760,7 @@
         "16225125199f82d8fe-2": {
           "type": "iconbox",
           "settings": {
-            "card_color_scheme": "",
+            "card_color_scheme": "footer",
             "image": "shopify://shop_images/question.svg",
             "image_by_url": "",
             "title": "Online Support",
@@ -775,7 +775,7 @@
         "71deafbb-3baf-443a-a087-3f7b8af7b9fa": {
           "type": "iconbox",
           "settings": {
-            "card_color_scheme": "",
+            "card_color_scheme": "footer",
             "image_by_url": "https://www.svgrepo.com/show/352522/store-alt.svg",
             "title": "Open Hours",
             "description": "<p>Click <a href=\"https://lestyleau.myshopify.com/pages/open-hours\" title=\"Lestyle Open Hours\">here</a> for Lestyle's opening hours</p>",
@@ -800,7 +800,7 @@
       "name": "Info Footer",
       "settings": {
         "container": "container-fluid",
-        "color_scheme": "default",
+        "color_scheme": "footer",
         "heading": "",
         "heading_size": "h3",
         "subheading": "",
@@ -829,7 +829,7 @@
       "name": "Newsletter",
       "settings": {
         "container": "w-full",
-        "color_scheme": "footer",
+        "color_scheme": "dark",
         "form_layout": "vertical",
         "form_design": "2",
         "heading": "Stay up to date with all fashion news<br> and exclusive offers",
@@ -863,7 +863,7 @@
     "rectangle_buttons_znmUJd",
     "custom_content_X6za8h",
     "empty_space_UrwbCX",
-    "16225125199f82d8fe",
-    "newsletter_feY3gE"
+    "newsletter_feY3gE",
+    "16225125199f82d8fe"
   ]
 }
