@@ -68,6 +68,27 @@ body :is(
   }
 }
 
+/* Need Help: keep both channels equal in width and stack in narrow columns. */
+.m-help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.m-help-actions .m-button {
+  display: flex;
+  flex: 1 1 11em;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 12px;
+  text-decoration: none;
+}
+.m-help-actions img {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
 /* The whole carousel card is the link, not just the label. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   a.m-custom-card-carousel__card:hover .m-custom-card-carousel__button {
