@@ -286,7 +286,7 @@
           "type": "question",
           "settings": {
             "question": "Can I arrange same-day delivery in Melbourne?",
-            "answer": "<p>Same-day delivery via Uber is available in metropolitan Melbourne, Monday to Friday during standard business hours, subject to availability. Contact our team before placing your order to confirm availability and the delivery fee.</p>",
+            "answer": "<p>Same-day delivery via Uber is available in Melbourne and surrounding suburbs during standard business hours, subject to availability. Contact our team before placing your order to confirm availability and the delivery fee.</p>",
             "open": false
           }
         },
