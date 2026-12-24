@@ -69,7 +69,7 @@
           "settings": {
             "image": "shopify://shop_images/825320655_18127313848868527_2629761111224467597_n.jpg",
             "heading": "Mens",
-            "subheading": "<p>Explore new collections from Marcelo Burlon</p>",
+            "subheading": "<p>Explore new collections from <strong>Marcelo Burlon</strong></p>",
             "link": "shopify://collections/mens"
           }
         },
@@ -78,7 +78,7 @@
           "settings": {
             "image": "shopify://shop_images/lestyle_product_image_21102026_310008_6a81e6ff-e83a-4079-9713-83a255a087cf.png",
             "heading": "Womens",
-            "subheading": "<p>Explore Versace Jeans Couture new collection</p>",
+            "subheading": "<p>Explore <strong>Versace Jeans Couture</strong> new collection</p>",
             "link": "shopify://collections/womens"
           }
         },
@@ -87,7 +87,7 @@
           "settings": {
             "image": "shopify://shop_images/lestyle-model-kids-palm-angels_1.png",
             "heading": "Junior",
-            "subheading": "<p>Shop new collections from Palm Angels</p>",
+            "subheading": "<p>Shop new collections from <strong>Palm Angels</strong></p>",
             "link": "shopify://collections/kids"
           }
         },
@@ -96,7 +96,7 @@
           "settings": {
             "image": "shopify://shop_images/LestyleCategory_versacehomecollection.png",
             "heading": "Home Collection",
-            "subheading": "<p>Designer homeware from Versace, Roberto Cavalli, Dolce &amp; Gabbana</p>",
+            "subheading": "<p>Designer homeware from <strong>Versace</strong>, <strong>Roberto Cavalli</strong>, <strong>Dolce & Gabbana</strong></p>",
             "link": "shopify://collections/home-collection"
           }
         }
