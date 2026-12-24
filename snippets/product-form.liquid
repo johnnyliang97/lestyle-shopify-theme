@@ -319,17 +319,11 @@
           </div>
         {% endif %}
         {% if enable_card_button %}
-          {% liquid
-            assign btn_class = 'm-button--primary'
-            if enable_dynamic_checkout
-              assign btn_class = 'm-button--secondary'
-            endif
-          %}
           <button
             id="ProductSubmitButton-{{ section.id }}"
             type="submit"
             name="add"
-            class="m-add-to-cart m-spinner-button m-button {{ btn_class }}"
+            class="m-add-to-cart m-spinner-button m-button m-button--primary"
             data-atc-text="{{ 'products.product.add_to_cart' | t }}"
             {% unless variant_available %}
               disabled

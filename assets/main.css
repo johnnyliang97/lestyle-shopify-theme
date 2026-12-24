@@ -68,8 +68,27 @@ body :is(
   }
 }
 
+/* Keep purchase actions black even in sections with a different button palette. */
+.m-button:is(.m-add-to-cart, [data-add-bundle], [data-promotion-cart-button]),
+.tcustomizer-btn--atc {
+  --color-button: 0, 0, 0;
+  --color-button-text: 255, 255, 255;
+  --color-button-hover: 34, 34, 34;
+  --color-button-text-hover: 255, 255, 255;
+}
+.tcustomizer-btn--atc {
+  background-color: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+}
+.tcustomizer-btn--atc:is(:hover, :focus) {
+  background-color: rgb(var(--color-button-hover));
+}
+
 /* Need Help: keep both channels equal in width and stack in narrow columns. */
 .m-help-actions {
+  --color-outline-button: 0, 0, 0;
+  --color-button-hover: 0, 0, 0;
+  --color-button-text-hover: 255, 255, 255;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -87,6 +106,13 @@ body :is(
   width: 20px;
   height: 20px;
   flex: none;
+  filter: invert(1);
+}
+.m-help-actions .m-button:is(:hover, :focus) img {
+  filter: invert(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .m-help-actions img { transition: filter 180ms ease; }
 }
 
 /* The whole carousel card is the link, not just the label. */

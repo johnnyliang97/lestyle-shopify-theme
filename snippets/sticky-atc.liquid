@@ -129,16 +129,10 @@
                 section: section
               %}
 
-              {%- liquid
-                assign btn_class = 'm-button--primary m:flex-1'
-                if enable_dynamic_checkout
-                  assign btn_class = 'm-button--secondary show-dynamic-checkout'
-                endif
-              -%}
               <button
                 type="submit"
                 name="add"
-                class="m-add-to-cart m-spinner-button m-button {{ btn_class }}"
+                class="m-add-to-cart m-spinner-button m-button m-button--primary {% if enable_dynamic_checkout %}show-dynamic-checkout{% else %}m:flex-1{% endif %}"
                 data-atc-text="{{ 'products.product.add_to_cart' | t }}"
                 {% unless variant_available %}
                   disabled

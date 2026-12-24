@@ -181,7 +181,7 @@
           data-toggle-submenu="1"
         {% endif %}
       >
-        <span style="{% assign t = link.title | strip | downcase %}{% if t == 'sale' %}color:#c19967;font-weight:700;text-transform:uppercase;{% elsif t == 'outlet' %}color:#ff0000;font-weight:700;text-transform:uppercase;{% endif %}">{{ link.title }}</span>
+        <span style="{% assign t = link.title | strip | downcase %}{% if t == 'sale' %}color:#c19967;text-transform:uppercase;{% elsif t == 'outlet' %}color:#ff0000;text-transform:uppercase;{% endif %}">{{ link.title }}</span>
       </a>
       {% if link.links != blank %}
         <span class="m-menu-mobile__toggle-button" data-toggle-submenu="1">

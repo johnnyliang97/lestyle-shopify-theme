@@ -12,6 +12,9 @@
   border: 1px solid rgba(255,255,255,0.16);
   padding: 2px 12px;
   border-radius: 5px;
+  font-family: var(--font-stack-header);
+  font-style: var(--font-style-header, normal);
+  font-weight: var(--font-weight-header);
   font-size: 15px;
   text-transform: uppercase;
   line-height: 20px;
