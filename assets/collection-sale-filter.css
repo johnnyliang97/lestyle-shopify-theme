@@ -79,6 +79,19 @@
   color: rgb(var(--color-button-text));
 }
 
+.m-collection-sale-toggle[data-sale-filter-toggle] {
+  --color-button: 198, 40, 40;
+  --color-button-text: 255, 255, 255;
+  --color-outline-button: var(--color-button);
+  --color-button-hover: var(--color-button);
+  --color-button-text-hover: var(--color-button-text);
+}
+
+.m-collection-sale-toggle[data-sale-filter-toggle][aria-pressed="false"] {
+  background-color: transparent;
+  color: rgb(var(--color-outline-button));
+}
+
 @media screen and (max-width: 767px) {
   .facest-filters-section[data-view="collection"] #CollectionProductGrid > .m-active-facets {
     display: none;
