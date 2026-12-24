@@ -510,7 +510,7 @@
       ],
       "name": "Banner - Outlet",
       "settings": {
-        "container": "container-fluid",
+        "container": "w-full",
         "image": "shopify://shop_images/Luxury_Designer_Sale_1_1_1.webp",
         "image_ratio": "3/2",
         "image_ratio_mobile": "4/3",
@@ -575,7 +575,7 @@
       ],
       "name": "Banner",
       "settings": {
-        "container": "container-fluid",
+        "container": "w-full",
         "image": "shopify://shop_images/lestyle-storefront.webp",
         "image_ratio": "3/2",
         "image_ratio_mobile": "4/3",
