@@ -94,10 +94,15 @@
           <div product-id="{{ product.id }}" class="alr-display-review-badge"></div>
         {% endif %}
       {%- when 'price' -%}
+        {%- assign show_outlet_badge = false -%}
+        {%- if template.name == 'product' and is_featured != true and product.tags contains 'Outlet' -%}
+          {%- assign show_outlet_badge = true -%}
+        {%- endif -%}
         <div class="product-block-group--price" id="Price-{{ section.id }}" role="status">
           {% render 'product-prices',
             use_variant: true,
             product: product,
+            show_outlet_badge: show_outlet_badge,
             show_sale_badge: block.settings.show_saving,
             plain_percentage: true,
             price_text_size: 'm:text-xl md:m:text-2xl',

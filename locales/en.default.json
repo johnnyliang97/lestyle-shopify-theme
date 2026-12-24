@@ -451,6 +451,7 @@
       "select_variant": "Please select a variant before adding the product to your cart.",
       "preorder_note": "Preorder item",
       "sale_text": "Sale",
+      "outlet_final_sale": "OUTLET FINAL SALE",
       "choose_an_option": "Choose an option",
       "inventory_quantity_html": "<span class=\"m-product-inventory__quantity\">{{ quantity }}</span> In stock",
       "inventory_low_quantity_html": "Only <span class=\"m-product-inventory__quantity\">{{ quantity }}</span> left",
