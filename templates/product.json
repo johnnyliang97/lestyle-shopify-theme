@@ -39,6 +39,7 @@
         "subheader_size": "text-small",
         "button_text": "",
         "button_link": "",
+        "custom_button_typography": false,
         "button_font_size": 14,
         "button_bg_color": "#ffffff",
         "button_text_color": "#000000",
@@ -304,6 +305,7 @@
     },
     "small_banner_TE9wDT": {
       "type": "small-banner",
+      "disabled": true,
       "name": "Uber Delivery",
       "settings": {
         "container": "container",
@@ -318,6 +320,7 @@
         "subheader_size": "text-small",
         "button_text": "Find Out More",
         "button_link": "shopify://blogs/lestyle-spotlight/make-it-free-shipping",
+        "custom_button_typography": false,
         "button_font_size": 15,
         "button_bg_color": "rgba(0,0,0,0)",
         "button_text_color": "#ffffff",
@@ -328,6 +331,7 @@
     },
     "small_banner_fyMBaW": {
       "type": "small-banner",
+      "disabled": true,
       "name": "Uber",
       "settings": {
         "container": "container",
@@ -343,6 +347,7 @@
         "subheader_size": "text-small",
         "button_text": "Find Out More",
         "button_link": "",
+        "custom_button_typography": false,
         "button_font_size": 15,
         "button_bg_color": "rgba(0,0,0,0)",
         "button_text_color": "#ffffff",
