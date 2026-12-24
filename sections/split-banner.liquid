@@ -130,8 +130,7 @@
       .split-banner-{{ section.id }} .split-banner-image-container {
           order: -1;
       }
-      /* Force full width container on mobile */
-      .split-banner-{{ section.id }} .split-banner-container {
+      .split-banner-{{ section.id }} .split-banner-container:not(.container-fluid) {
           width: 100% !important;
           max-width: 100% !important;
           padding-left: 0 !important;
@@ -163,6 +162,27 @@
       .split-banner-{{ section.id }} .split-banner-subheader--h4 {
           font-size: 22px;
       }
+  }
+
+  .split-banner-{{ section.id }} .container-fluid .split-banner-content {
+    padding-inline: 0;
+  }
+
+  @media screen and (min-width: 768px) {
+    .split-banner-{{ section.id }} .container-fluid .split-banner-wrapper {
+      column-gap: 30px;
+    }
+
+    .split-banner-{{ section.id }} .container-fluid .split-banner-half {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .split-banner-{{ section.id }} .container-fluid .split-banner-wrapper {
+      column-gap: 100px;
+    }
   }
 {%- endstyle -%}
 
