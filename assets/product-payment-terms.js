@@ -28,7 +28,7 @@
         }
         [data-lestyle-installments-logo] {
           cursor: pointer;
-          border-radius: 2px;
+          border-radius: 0;
         }
         [data-lestyle-installments-logo]:focus-visible {
           outline: 2px solid currentColor;

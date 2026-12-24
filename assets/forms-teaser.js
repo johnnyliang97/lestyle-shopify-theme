@@ -28,7 +28,7 @@
       margin: 0 !important;
       padding: 36px 7px 12px !important;
       border-right: 0 !important;
-      border-radius: 8px 0 0 8px !important;
+      border-radius: 0 !important;
       background: #222 !important;
       color: #fff !important;
       box-shadow: 0 2px 10px #0002 !important;
@@ -58,7 +58,7 @@
       width: 28px !important;
       height: 28px !important;
       padding: 0 !important;
-      border-radius: 4px !important;
+      border-radius: 0 !important;
       background: transparent !important;
       color: #fff !important;
     }
