@@ -359,7 +359,7 @@
       "name": "Collections",
       "settings": {
         "container_type": "container-fluid",
-        "heading": "Lestyle Edit",
+        "heading": "",
         "image_ratio_desktop": "125",
         "image_ratio_mobile": "125",
         "heading_size": 28,
@@ -527,6 +527,7 @@
         "title_image_width_mobile": 270,
         "subheader_text": "<p><strong>50% to 70% OFF</strong> Designer Outlet Sale. Online-Only.</p>",
         "subheader_size": "text-base",
+        "custom_button_typography": false,
         "button_font_size": 15,
         "button_font_weight": 600,
         "padding_top": 72,
@@ -624,6 +625,7 @@
         "title_image_width_mobile": 270,
         "subheader_text": "<p>Founded in Melbourne, Lestyle Boutique is a premium luxury designer outlet curating authentic high-end European fashion and accessories. With a flagship boutique on Little Collins Street and a growing online presence, we bring Versace, Balmain, Givenchy, Moschino, and more.</p>",
         "subheader_size": "text-sm",
+        "custom_button_typography": false,
         "button_font_size": 15,
         "button_font_weight": 600,
         "padding_top": 72,
@@ -701,6 +703,7 @@
         "color_overlay": "#000000",
         "overlay_opacity": 40,
         "button_text_color": "#ffffff",
+        "custom_button_typography": false,
         "button_font_size": 16,
         "button_font_weight": "500"
       }
