@@ -173,15 +173,15 @@
                   {% liquid
                     case settings.pcard_layout
                       when '1'
-                        render 'product-card-1', product: product, section: section, index: forloop.index, section_index: section.index, animated: animated, animation_effect: animation_effect, context: collection
+                        render 'product-card-1', product: product, image_ratio: '4/5', section: section, index: forloop.index, section_index: section.index, animated: animated, animation_effect: animation_effect, context: collection
                       when '2'
-                        render 'product-card-2', product: product, section: section, index: forloop.index, section_index: section.index, animated: animated, animation_effect: animation_effect, context: collection
+                        render 'product-card-2', product: product, image_ratio: '4/5', section: section, index: forloop.index, section_index: section.index, animated: animated, animation_effect: animation_effect, context: collection
                       when '3'
-                        render 'product-card-3', product: product, section: section, index: forloop.index, section_index: section.index, animated: animated, animation_effect: animation_effect, context: collection
+                        render 'product-card-3', product: product, image_ratio: '4/5', section: section, index: forloop.index, section_index: section.index, animated: animated, animation_effect: animation_effect, context: collection
                       when '4'
-                        render 'product-card-4', product: product, section: section, index: forloop.index, section_index: section.index, animated: animated, animation_effect: animation_effect, context: collection
+                        render 'product-card-4', product: product, image_ratio: '4/5', section: section, index: forloop.index, section_index: section.index, animated: animated, animation_effect: animation_effect, context: collection
                       when '5'
-                        render 'product-card-5', product: product, section: section, index: forloop.index, section_index: section.index, animated: animated, animation_effect: animation_effect, context: collection
+                        render 'product-card-5', product: product, image_ratio: '4/5', section: section, index: forloop.index, section_index: section.index, animated: animated, animation_effect: animation_effect, context: collection
                     endcase
                   %}
                 </div>
@@ -220,6 +220,14 @@
     {%- render 'sort-by-mobile', results: collection -%}
   {% endif %}
 </section>
+
+{% stylesheet %}
+  .m-collection-products .m-product-card__link .m-image img {
+    object-fit: contain;
+    object-position: center bottom !important;
+  }
+{% endstylesheet %}
+
 <script>
   window.addEventListener('load', () => {
     if (typeof Collection !== 'undefined') {
