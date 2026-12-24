@@ -15,6 +15,11 @@
 -%}
 
 {%- if post != blank or request.design_mode -%}
+  {%- capture cover_link -%}
+    {%- if post != blank -%}
+      <a class="ls-latest__cover-link" href="{{ post.url }}" aria-labelledby="LatestPost-{{ section.id }}"></a>
+    {%- endif -%}
+  {%- endcapture -%}
   {%- capture media -%}
     {%- if feature_video.media_type == 'video' -%}
       <ls-post-video class="ls-latest__media m:blocks-radius">
@@ -29,6 +34,7 @@
             controls: true,
             aria-label: post.title
         }}
+        {{ cover_link }}
         <button type="button" class="ls-latest__toggle" aria-label="Play video" hidden>
           <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
             <path class="ls-latest__play" d="M3 1L15 8 3 15Z"/>
@@ -46,6 +52,7 @@
             sizes: '(min-width: 768px) 50vw, 100vw',
             loading: loading
         }}
+        {{ cover_link }}
       </div>
     {%- elsif post == blank -%}
       <div class="ls-latest__media m:blocks-radius">{{ 'lifestyle-1' | placeholder_svg_tag: 'm-placeholder-svg' }}</div>
@@ -127,6 +134,22 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .ls-latest__cover-link {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ls-latest__cover-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 6px #222;
+  }
+
+  /* Leave native controls accessible until the custom toggle takes over. */
+  .ls-latest__media video[controls] + .ls-latest__cover-link {
+    bottom: 56px;
   }
 
   .ls-latest__toggle {

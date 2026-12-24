@@ -1,5 +1,8 @@
 {%- style -%}
   .split-banner-{{ section.id }} {
+    {% if section.settings.container == 'container-fluid' %}
+      container-type: inline-size;
+    {% endif %}
     background-color: {{ section.settings.background_color }};
     {%- if section.settings.background_image != blank -%}
       background-image: url({{ section.settings.background_image | image_url: width: 2000 }});
@@ -168,20 +171,34 @@
     padding-inline: 0;
   }
 
+  /* Extend only the media beyond the centered container, excluding the scrollbar. */
+  @media screen and (max-width: 767px) {
+    .split-banner-{{ section.id }} .container-fluid .split-banner-image-container {
+      width: 100cqw;
+      margin-inline: calc(50% - 50cqw);
+    }
+  }
+
   @media screen and (min-width: 768px) {
     .split-banner-{{ section.id }} .container-fluid .split-banner-wrapper {
-      column-gap: 30px;
+      --split-gap: 30px;
+      column-gap: var(--split-gap);
     }
 
     .split-banner-{{ section.id }} .container-fluid .split-banner-half {
       flex: 1 1 0;
       min-width: 0;
     }
+
+    .split-banner-{{ section.id }} .container-fluid .split-banner-image-container {
+      flex: 0 0 calc(50cqw - var(--split-gap) / 2);
+      margin-inline-{% if section.settings.image_position == 'right' %}end{% else %}start{% endif %}: calc(50% - 50cqw);
+    }
   }
 
   @media screen and (min-width: 1024px) {
     .split-banner-{{ section.id }} .container-fluid .split-banner-wrapper {
-      column-gap: 100px;
+      --split-gap: 100px;
     }
   }
 {%- endstyle -%}
