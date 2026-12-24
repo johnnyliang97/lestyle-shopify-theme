@@ -680,7 +680,7 @@
         "liquid_jakWQN": {
           "type": "liquid",
           "settings": {
-            "custom_liquid": "<div style=\"max-width: 100%; margin: 20px auto; padding: 0; font-family: Arial, sans-serif;\">\n\n  <!-- Header & Text -->\n  <div style=\"margin-bottom: 20px;\">\n    <h3 style=\"margin: 0 0 8px 0;\">Need Help？</h3>\n    <p style=\"margin: 0; font-size: 14px; color: #555;\">\n      Got questions on sizing, styles, or new arrivals? Send us a message now!\n    </p>\n  </div>\n\n  <!-- Button Row -->\n  <div class=\"m-help-actions\">\n\n    <!-- Instagram Button -->\n    <a href=\"https://ig.me/m/lestyleboutique\" target=\"_blank\" rel=\"noopener\" class=\"m-button m-button--secondary\">\n      <img src=\"https://img.icons8.com/?size=100&id=85154&format=png&color=ffffff\" alt=\"\" width=\"20\" height=\"20\">\n      Instagram\n    </a>\n\n    <!-- WhatsApp Button -->\n    <a href=\"https://wa.me/+61492266452\" target=\"_blank\" rel=\"noopener\" class=\"m-button m-button--secondary\">\n      <img src=\"https://img.icons8.com/?size=100&id=62855&format=png&color=ffffff\" alt=\"\" width=\"20\" height=\"20\">\n      WhatsApp\n    </a>\n\n  </div>\n\n</div>",
+            "custom_liquid": "<div style=\"max-width: 100%; margin: 20px auto; padding: 0; font-family: Arial, sans-serif;\">\n\n  <!-- Header & Text -->\n  <div style=\"margin-bottom: 20px;\">\n    <h3 style=\"margin: 0 0 8px 0;\">Need Help?</h3>\n    <p style=\"margin: 0; font-size: 14px; color: #555;\">\n      Got questions on sizing, styles, or new arrivals? Send us a message now!\n    </p>\n  </div>\n\n  <!-- Button Row -->\n  <div class=\"m-help-actions\">\n\n    <!-- Instagram Button -->\n    <a href=\"https://ig.me/m/lestyleboutique\" target=\"_blank\" rel=\"noopener\" class=\"m-button m-button--secondary\">\n      <img src=\"https://img.icons8.com/?size=100&id=85154&format=png&color=ffffff\" alt=\"\" width=\"20\" height=\"20\">\n      Instagram\n    </a>\n\n    <!-- WhatsApp Button -->\n    <a href=\"https://wa.me/+61492266452\" target=\"_blank\" rel=\"noopener\" class=\"m-button m-button--secondary\">\n      <img src=\"https://img.icons8.com/?size=100&id=62855&format=png&color=ffffff\" alt=\"\" width=\"20\" height=\"20\">\n      WhatsApp\n    </a>\n\n  </div>\n\n</div>",
             "width": "100%",
             "block_custom_class": "",
             "animations": "inherit"
@@ -723,6 +723,29 @@
         "padding_top": 0,
         "padding_bottom": 20,
         "custom_class": ""
+      }
+    },
+    "newsletter_feY3gE": {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "settings": {
+        "container": "w-full",
+        "color_scheme": "dark",
+        "form_layout": "vertical",
+        "form_design": "2",
+        "heading": "Stay up to date with all fashion news<br> and exclusive offers",
+        "description": "",
+        "text_size": "h2",
+        "email_placeholder": "Enter your email",
+        "submit_button": "Subscribe",
+        "text_color": "inherit",
+        "show_icon": false,
+        "icon_img_width": "30",
+        "show_agreement": false,
+        "padding_top": 80,
+        "padding_bottom": 50,
+        "custom_class": "",
+        "animations": "inherit"
       }
     },
     "16225125199f82d8fe": {
@@ -821,29 +844,6 @@
         "padding_top": 46,
         "padding_bottom": 46,
         "custom_class": "m-icon-box--small",
-        "animations": "inherit"
-      }
-    },
-    "newsletter_feY3gE": {
-      "type": "newsletter",
-      "name": "Newsletter",
-      "settings": {
-        "container": "w-full",
-        "color_scheme": "dark",
-        "form_layout": "vertical",
-        "form_design": "2",
-        "heading": "Stay up to date with all fashion news<br> and exclusive offers",
-        "description": "",
-        "text_size": "h2",
-        "email_placeholder": "Enter your email",
-        "submit_button": "Subscribe",
-        "text_color": "inherit",
-        "show_icon": false,
-        "icon_img_width": "30",
-        "show_agreement": false,
-        "padding_top": 80,
-        "padding_bottom": 50,
-        "custom_class": "",
         "animations": "inherit"
       }
     }
