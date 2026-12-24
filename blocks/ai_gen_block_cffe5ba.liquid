@@ -224,10 +224,6 @@
     padding: 8px 16px;
     border-radius: {{ settings.btn_border_radius }}px;
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    transition: all 0.3s ease;
     border: {{ settings.btn_border_width }}px solid;
     text-align: center;
   }
@@ -413,7 +409,7 @@
                   {% if primary_button_text != blank %}
                     <a 
                       href="{{ primary_button_url | default: '#' }}" 
-                      class="tactiles-tile__button-{{ ai_gen_id }} tactiles-tile__button--primary-{{ ai_gen_id }}"
+                      class="m-cta tactiles-tile__button-{{ ai_gen_id }} tactiles-tile__button--primary-{{ ai_gen_id }}"
                     >
                       {{ primary_button_text }}
                     </a>

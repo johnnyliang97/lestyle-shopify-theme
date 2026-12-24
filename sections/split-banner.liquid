@@ -49,13 +49,10 @@
       gap: 1rem;
       flex-wrap: wrap;
       justify-content: {{ section.settings.content_alignment }};
-  }
-
-  .split-banner-{{ section.id }} .split-banner-buttons {
-    {% if section.settings.custom_button_typography %}
-      --font-btn-size: {{ section.settings.button_font_size }}px;
-      --font-btn-weight: {{ section.settings.button_font_weight }};
-    {% endif %}
+      {% if section.settings.custom_button_typography %}
+        --font-btn-size: {{ section.settings.button_font_size }}px;
+        --font-btn-weight: {{ section.settings.button_font_weight }};
+      {% endif %}
   }
 
   .split-banner-{{ section.id }} .split-banner-buttons .m-button:not(.m-button--link) {
@@ -430,8 +427,15 @@
       "content": "Button"
     },
     {
+      "type": "checkbox",
+      "id": "custom_button_typography",
+      "label": "Override theme button typography",
+      "default": false
+    },
+    {
       "type": "range",
       "id": "button_font_size",
+      "visible_if": "{{ section.settings.custom_button_typography }}",
       "min": 10,
       "max": 30,
       "step": 1,
@@ -442,6 +446,7 @@
     {
       "type": "range",
       "id": "button_font_weight",
+      "visible_if": "{{ section.settings.custom_button_typography }}",
       "min": 100,
       "max": 900,
       "step": 100,

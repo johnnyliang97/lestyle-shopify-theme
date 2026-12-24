@@ -248,8 +248,15 @@
       "default": "#FFFFFF"
     },
     {
+      "type": "checkbox",
+      "id": "custom_button_typography",
+      "label": "Override theme button typography",
+      "default": false
+    },
+    {
       "type": "range",
       "id": "button_font_size",
+      "visible_if": "{{ section.settings.custom_button_typography }}",
       "min": 10,
       "max": 40,
       "step": 1,
@@ -260,6 +267,7 @@
     {
       "type": "select",
       "id": "button_font_weight",
+      "visible_if": "{{ section.settings.custom_button_typography }}",
       "options": [
         { "value": "400", "label": "Normal" },
         { "value": "500", "label": "Medium" },

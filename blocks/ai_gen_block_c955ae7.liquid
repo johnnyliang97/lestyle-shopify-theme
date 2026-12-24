@@ -101,13 +101,11 @@
     align-items: center;
     justify-content: center;
     padding: {{ block.settings.button_padding_vertical }}px {{ block.settings.button_padding_horizontal }}px;
-    font-size: {{ block.settings.button_font_size }}px;
-    font-weight: 600;
+    {% if block.settings.custom_button_typography %}
+      --font-btn-size: {{ block.settings.button_font_size }}px;
+    {% endif %}
     text-decoration: none;
     border-radius: {{ block.settings.button_border_radius }}px;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     min-width: 140px;
     border: none;
   }
@@ -310,7 +308,7 @@
       {% if block.settings.button_1_text != blank %}
         <a
           href="{{ block.settings.button_1_link }}"
-          class="ai-mega-banner-button-{{ ai_gen_id }} ai-mega-banner-button-{{ ai_gen_id }}--primary"
+          class="m-cta ai-mega-banner-button-{{ ai_gen_id }} ai-mega-banner-button-{{ ai_gen_id }}--primary"
         >
           {{ block.settings.button_1_text }}
         </a>
@@ -319,7 +317,7 @@
       {% if block.settings.button_2_text != blank %}
         <a
           href="{{ block.settings.button_2_link }}"
-          class="ai-mega-banner-button-{{ ai_gen_id }} ai-mega-banner-button-{{ ai_gen_id }}--secondary"
+          class="m-cta ai-mega-banner-button-{{ ai_gen_id }} ai-mega-banner-button-{{ ai_gen_id }}--secondary"
         >
           {{ block.settings.button_2_text }}
         </a>
@@ -328,7 +326,7 @@
       {% if block.settings.button_3_text != blank %}
         <a
           href="{{ block.settings.button_3_link }}"
-          class="ai-mega-banner-button-{{ ai_gen_id }} ai-mega-banner-button-{{ ai_gen_id }}--tertiary"
+          class="m-cta ai-mega-banner-button-{{ ai_gen_id }} ai-mega-banner-button-{{ ai_gen_id }}--tertiary"
         >
           {{ block.settings.button_3_text }}
         </a>
@@ -758,8 +756,15 @@
       "default": 30
     },
     {
+      "type": "checkbox",
+      "id": "custom_button_typography",
+      "label": "Override theme button typography",
+      "default": false
+    },
+    {
       "type": "range",
       "id": "button_font_size",
+      "visible_if": "{{ block.settings.custom_button_typography }}",
       "min": 12,
       "max": 18,
       "step": 1,

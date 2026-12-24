@@ -11,3 +11,77 @@
     --shopify-accelerated-checkout-button-border-radius: 0px !important;
   }
 }
+
+/* Text CTAs share the theme's button settings. Keep each scheme's colours,
+   component layout, and variant padding (including compact product cards). */
+body :is(
+  .m-button:not(.m-button--icon, .m-button--blank, .m-button--outline,
+    .m-button--scroll-top, .m-newsletter-form__button--icon, .m-collection-card--inside .m-button),
+  .m-newsletter-form__button--text,
+  .m-cta,
+  .small-banner-btn,
+  .m-custom-card-carousel__button,
+  .m-uber-delivery-drawer__action,
+  .ap-popup__checkout,
+  .chat-action-btn,
+  .m-cookie-banner__buttons > button,
+  .shopify-payment-button__button--unbranded,
+  .spr-button.spr-button-primary,
+  .tcustomizer-btn--atc
+) {
+  font-family: var(--font-stack-body, sans-serif);
+  font-size: var(--font-btn-size, 14px);
+  font-weight: var(--font-btn-weight, 500);
+  font-style: normal;
+  line-height: max(1.35em, var(--btn-line-height, 22px));
+  letter-spacing: var(--btn-letter-spacing, 1px);
+  text-transform: var(--btn-text-transform, none);
+  text-align: center;
+  transition: none;
+
+  /* Replace the theme's expanding hover shadow, including slideshow overrides. */
+  &:hover {
+    box-shadow: none !important;
+  }
+  &:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color 180ms ease, background-color 180ms ease,
+      border-color 180ms ease, translate 180ms ease-out;
+
+    /* Independent translate preserves transforms used by section reveals. */
+    &:not(:disabled, [disabled], [aria-disabled="true"], .disabled, .m-button--disabled,
+      .m-spinner-loading, .m-spinner-loading *, .m-button--link, .m-button--fixed,
+      .m-button--blank, .m-newsletter-form__button-inline *, .m-custom-card-carousel__button) {
+      @media (hover: hover) and (pointer: fine) {
+        &:hover { translate: 0 -2px; }
+      }
+      &:active {
+        translate: 0 1px;
+        transition-duration: 80ms;
+      }
+    }
+  }
+}
+
+/* The whole carousel card is the link, not just the label. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a.m-custom-card-carousel__card:hover .m-custom-card-carousel__button {
+    translate: 0 -2px;
+  }
+}
+
+/* Use one continuous underline instead of two delayed wipe animations. */
+.m-button.m-button--link::after { content: none; }
+.m-button.m-button--link::before {
+  transform-origin: center;
+  transition: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .m-button.m-button--link::before { transition: transform 180ms ease-out; }
+}
+.m-button.m-button--link:is(:hover, :focus)::before { transform: scaleX(.65); }

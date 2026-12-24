@@ -287,8 +287,15 @@
       "label": "Button Link"
     },
     {
+      "type": "checkbox",
+      "id": "custom_button_typography",
+      "label": "Override theme button typography",
+      "default": false
+    },
+    {
       "type": "range",
       "id": "button_font_size",
+      "visible_if": "{{ section.settings.custom_button_typography }}",
       "min": 10,
       "max": 30,
       "step": 1,
