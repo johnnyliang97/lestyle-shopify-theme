@@ -56,7 +56,13 @@
     color: inherit;
   }
 
-  #m-section--{{ section.id }} .dtc__tab:focus-visible {
+  #m-section--{{ section.id }} .dtc__link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  #m-section--{{ section.id }} .dtc__link:focus-visible {
     box-shadow: 0 0 0 2px rgba(var(--color-foreground), 0.25);
   }
 
@@ -109,7 +115,8 @@
     bottom: 0;
     padding: var(--dtc-text-padding);
     color: var(--dtc-text-color);
-    z-index: 2;
+    z-index: 3;
+    pointer-events: none;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -132,17 +139,25 @@
     margin: 0;
     line-height: 1.35;
     font-size: 16px;
-    max-height: 0;
-    overflow: hidden;
+    display: grid;
+    grid-template-rows: 0fr;
     opacity: 0;
     transform: translate3d(0, 6px, 0);
-    transition: max-height var(--dtc-transition) var(--m-ease-out), opacity var(--m-duration-quick) ease, transform var(--m-duration-menu) var(--m-ease-out);
+    transition: grid-template-rows var(--dtc-transition) var(--m-ease-out), opacity var(--m-duration-quick) ease, transform var(--m-duration-menu) var(--m-ease-out);
     transition-delay: 0ms;
     max-width: 520px;
   }
 
+  #m-section--{{ section.id }} .dtc__subheading > .rte {
+    overflow: hidden;
+  }
+
+  #m-section--{{ section.id }} .dtc__subheading a {
+    pointer-events: auto;
+  }
+
   #m-section--{{ section.id }} .dtc__tab.is-expanded .dtc__subheading {
-    max-height: 120px;
+    grid-template-rows: 1fr;
     opacity: 1;
     transform: translate3d(0, 0, 0);
     transition-delay: var(--m-duration-short);
@@ -168,7 +183,7 @@
 
   #m-section--{{ section.id }} .dtc__tab:hover .dtc__subheading,
   #m-section--{{ section.id }} .dtc__tab:focus-within .dtc__subheading {
-    max-height: 120px;
+    grid-template-rows: 1fr;
     opacity: 1;
     transform: translate3d(0, 0, 0);
     transition-delay: var(--m-duration-short);
@@ -226,7 +241,7 @@
     }
 
     #m-section--{{ section.id }} .dtc__subheading {
-      max-height: none;
+      grid-template-rows: 1fr;
       opacity: 1;
       transform: none;
       transition: none;
@@ -254,7 +269,7 @@
     #m-section--{{ section.id }} .dtc__tab:hover .dtc__subheading,
     #m-section--{{ section.id }} .dtc__tab:focus-within .dtc__subheading,
     #m-section--{{ section.id }} .dtc__tab.is-expanded .dtc__subheading {
-      max-height: none;
+      grid-template-rows: 1fr;
       opacity: 1;
       transform: none;
       transition: none;
@@ -269,22 +284,23 @@
         {%- for block in section.blocks -%}
           {%- assign tab_id = 'dtc-tab-' | append: section.id | append: '-' | append: block.id -%}
           {%- assign panel_id = 'dtc-panel-' | append: section.id | append: '-' | append: block.id -%}
-          <a
-            class="dtc__tab"
-            role="tab"
-            id="{{ tab_id }}"
-            aria-controls="{{ panel_id }}"
-            aria-selected="false"
-            tabindex="0"
-            data-index="{{ forloop.index0 }}"
-            {% if block.settings.link != blank %}
-              href="{{ block.settings.link }}"
-            {% else %}
-              href="#"
-              aria-disabled="true"
-            {% endif %}
-            {{ block.shopify_attributes }}
-          >
+          <div class="dtc__tab" {{ block.shopify_attributes }}>
+            <a
+              class="dtc__link"
+              aria-label="{{ block.settings.heading | default: block.settings.subheading | strip_html | escape }}"
+              role="tab"
+              id="{{ tab_id }}"
+              aria-controls="{{ panel_id }}"
+              aria-selected="false"
+              tabindex="0"
+              data-index="{{ forloop.index0 }}"
+              {% if block.settings.link != blank %}
+                href="{{ block.settings.link }}"
+              {% else %}
+                href="#"
+                aria-disabled="true"
+              {% endif %}
+            ></a>
             <div class="dtc__panel" role="tabpanel" id="{{ panel_id }}" aria-labelledby="{{ tab_id }}">
               <div class="dtc__bg">
                 {%- if block.settings.image != blank -%}
@@ -302,11 +318,13 @@
                   <div class="dtc__heading">{{ block.settings.heading }}</div>
                 {%- endif -%}
                 {%- if block.settings.subheading != blank -%}
-                  <div class="dtc__subheading">{{ block.settings.subheading }}</div>
+                  <div class="dtc__subheading">
+                    <div class="rte">{{ block.settings.subheading }}</div>
+                  </div>
                 {%- endif -%}
               </div>
             </div>
-          </a>
+          </div>
         {%- endfor -%}
       </div>
     </div>
@@ -324,7 +342,7 @@
 
     const clear = () => {
       tabs.forEach((tab) => {
-        tab.classList.remove('is-expanded');
+        tab.parentElement.classList.remove('is-expanded');
         tab.setAttribute('aria-selected', 'false');
       });
     };
@@ -332,7 +350,7 @@
     const setActive = (index) => {
       tabs.forEach((tab, i) => {
         const active = i === index;
-        tab.classList.toggle('is-expanded', active);
+        tab.parentElement.classList.toggle('is-expanded', active);
         tab.setAttribute('aria-selected', active ? 'true' : 'false');
       });
     };
@@ -343,8 +361,8 @@
     };
 
     tabs.forEach((tab, index) => {
-      tab.addEventListener('mouseenter', () => setActive(index));
-      tab.addEventListener('focus', () => setActive(index));
+      tab.parentElement.addEventListener('mouseenter', () => setActive(index));
+      tab.parentElement.addEventListener('focusin', () => setActive(index));
       tab.addEventListener('click', (e) => {
         if (tab.getAttribute('aria-disabled') === 'true') {
           e.preventDefault();
@@ -467,10 +485,10 @@
           "default": "Heading"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "subheading",
           "label": "Subheading",
-          "default": "Subheading"
+          "default": "<p>Subheading</p>"
         },
         {
           "type": "url",

@@ -51,7 +51,7 @@
           "settings": {
             "image": "shopify://shop_images/lestyle-model-balmain-top-mens.webp",
             "heading": "Mens",
-            "subheading": "Versace, Moschino, Dsquared2, Roberto Cavalli and more",
+            "subheading": "<p>Versace, Moschino, Dsquared2, Roberto Cavalli and more</p>",
             "link": "shopify://collections/mens-outlet"
           }
         },
@@ -60,7 +60,7 @@
           "settings": {
             "image": "shopify://shop_images/lestyle-model-versace-jackets-womens_72a74ac8-374d-42dd-801b-12b8ca879802.webp",
             "heading": "Womens",
-            "subheading": "Versace, Moschino, Dsquared2, Roberto Cavalli and more",
+            "subheading": "<p>Versace, Moschino, Dsquared2, Roberto Cavalli and more</p>",
             "link": "shopify://collections/womens-outlet"
           }
         },
@@ -69,7 +69,7 @@
           "settings": {
             "image": "shopify://shop_images/lestyle-model-boss-kids-hoodie.png",
             "heading": "Junior",
-            "subheading": "BOSS, Balmain, Givenchy, Kenzo, Moschino and more",
+            "subheading": "<p>BOSS, Balmain, Givenchy, Kenzo, Moschino and more</p>",
             "link": "shopify://collections/kids-outlet"
           }
         }
