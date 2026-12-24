@@ -36,78 +36,42 @@
 			.m-page-transition.m-page-transition--design-mode .m-page-transition__spinner-content {
 				display: block;
 			}
-      @keyframes pageTransitionSpinner {
-        0% {
-          -webkit-transform: rotate3d(0, 0, 1, 0deg);
-          transform: rotate3d(0, 0, 1, 0deg);
-        }
-        25% {
-          -webkit-transform: rotate3d(0, 0, 1, 90deg);
-          transform: rotate3d(0, 0, 1, 90deg);
-        }
-        50% {
-          -webkit-transform: rotate3d(0, 0, 1, 180deg);
-          transform: rotate3d(0, 0, 1, 180deg);
-        }
-        75% {
-          -webkit-transform: rotate3d(0, 0, 1, 270deg);
-          transform: rotate3d(0, 0, 1, 270deg);
-        }
-        100% {
-          -webkit-transform: rotate3d(0, 0, 1, 360deg);
-          transform: rotate3d(0, 0, 1, 360deg);
-        }
-      }
-			@keyframes m-blink {
-				25% {
-					opacity: 0.5;
-				}
-				50% {
-					opacity: 0;
-				}
-				75% {
-					opacity: 0.5;
-				}
-			}
-      .m-page-transition__loading {
-        position: absolute;
-        animation: pageTransitionSpinner 1.5s linear infinite;
-        width: var(--loading-size);
-        height: var(--loading-size);
-        top: 10px;
-        left: 10px;
-        border-radius: 50%;
-        box-shadow: 0 2px 0 0 var(--loading-color);
-        transform-origin: calc(var(--loading-size) / 2) calc(var(--loading-size) / 2 + 1px);
-      }
-      .m-page-transition__logo {
-        animation: m-blink 1.5s linear infinite;
-        position: absolute;
-        width: var(--loading-size);
-        height: var(--loading-size);
-        top: 10px;
-        left: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
       .m-page-transition__spinner {
         width: var(--loading-size);
-        height: var(--loading-size);
-        display: inline-block;
-        overflow: hidden;
-        background: transparent;
+        color: var(--loading-color);
       }
-      .m-page-transition__spinner-content {
-        width: 100%;
-        height: 100%;
+      .m-page-transition__logo {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 16px;
+      }
+      .m-page-transition__loading {
         position: relative;
-        transform: translateZ(0) scale(0.8);
-        backface-visibility: hidden;
-        transform-origin: 0 0;
+        height: 2px;
+        overflow: hidden;
       }
-      .m-page-transition__spinner-content div {
-        box-sizing: content-box;
+      .m-page-transition__loading::before,
+      .m-page-transition__loading::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: currentColor;
+      }
+      .m-page-transition__loading::before {
+        opacity: 0.25;
+      }
+      .m-page-transition__loading::after {
+        width: 40%;
+        transform: translateX(75%);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .m-page-transition__loading::after {
+          animation: pageLoadingSweep 1.2s ease-in-out infinite;
+        }
+      }
+      @keyframes pageLoadingSweep {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(250%); }
       }
   </style>
   <div
@@ -117,7 +81,6 @@
   >
     <div class="m-page-transition__spinner">
       <div class="m-page-transition__spinner-content">
-        <div class="m-page-transition__loading"></div>
         {% if settings.loading_logo != blank %}
           <div class="m-page-transition__logo">
             {% liquid
@@ -132,6 +95,7 @@
             }}
           </div>
         {% endif %}
+        <div class="m-page-transition__loading"></div>
       </div>
     </div>
   </div>
