@@ -1,0 +1,272 @@
+{%- liquid
+  assign source_blog = section.settings.blog
+  assign post = source_blog.articles.first
+  assign feature_video = post.metafields.custom.featured_video.value
+  assign cover = post.image | default: section.settings.fallback_image
+  assign summary = post.excerpt_or_content | strip_html | strip | truncatewords: 28, '…'
+  assign loading = 'lazy'
+  if section.index == 1
+    assign loading = 'eager'
+  endif
+-%}
+
+{%- if post != blank or request.design_mode -%}
+  <article class="ls-latest" aria-labelledby="LatestPost-{{ section.id }}">
+    {%- if feature_video.media_type == 'video' -%}
+      <ls-post-video class="ls-latest__media">
+        {{
+          feature_video
+          | video_tag:
+            image_size: '1200x',
+            preload: 'none',
+            muted: true,
+            playsinline: true,
+            loop: true,
+            controls: true,
+            aria-label: post.title
+        }}
+        <button type="button" class="ls-latest__toggle" aria-label="Play video" hidden>
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path class="ls-latest__play" d="M3 1L15 8 3 15Z"/>
+            <path class="ls-latest__pause" d="M3 2H6V14H3ZM10 2H13V14H10Z"/>
+          </svg>
+        </button>
+      </ls-post-video>
+    {%- elsif cover != blank -%}
+      <div class="ls-latest__media">
+        {{
+          cover
+          | image_url: width: 2000
+          | image_tag:
+            widths: '360, 480, 640, 750, 960, 1200, 1500, 1800, 2000',
+            sizes: '(min-width: 750px) 50vw, 100vw',
+            loading: loading
+        }}
+      </div>
+    {%- elsif post == blank -%}
+      <div class="ls-latest__media">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+    {%- endif -%}
+
+    <div class="ls-latest__copy">
+      <p class="ls-latest__label">{{ source_blog.title | default: 'Journal' | escape }}</p>
+      <h2 class="ls-latest__title" id="LatestPost-{{ section.id }}">
+        {{ post.title | default: 'Latest blog post' | escape }}
+      </h2>
+      {%- if post == blank -%}
+        <p class="ls-latest__summary">Select a blog with a published post to preview your latest story.</p>
+        <span class="ls-latest__cta">FIND OUT MORE</span>
+      {%- else -%}
+        {%- if summary != blank -%}
+          <p class="ls-latest__summary">{{ summary | escape_once }}</p>
+        {%- endif -%}
+        <a class="ls-latest__cta" href="{{ post.url }}" aria-label="Find out more: {{ post.title | escape }}">
+          FIND OUT MORE
+        </a>
+      {%- endif -%}
+    </div>
+  </article>
+{%- endif -%}
+
+{% stylesheet %}
+  .ls-latest {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: #fff;
+    color: #0a0a0a;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .ls-latest__media {
+    position: relative;
+    background: #f5f4f2;
+  }
+
+  .ls-latest__media::before {
+    content: "";
+    display: block;
+    padding-top: 125%;
+  }
+
+  .ls-latest__media > :is(img, video, svg) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ls-latest__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px clamp(40px, 8.72vw, 80px);
+    overflow-wrap: anywhere;
+  }
+
+  .ls-latest__copy:only-child {
+    grid-column: 1 / -1;
+    width: min(100%, 760px);
+    margin-inline: auto;
+  }
+
+  .ls-latest__label {
+    margin: 0 0 40px;
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+
+  .ls-latest__title {
+    margin: 0;
+    color: inherit;
+    font: 400 clamp(32px, 4.1vw, 60px)/1.1 Baskerville, "Times New Roman", serif;
+    letter-spacing: normal;
+    text-transform: none;
+    text-wrap: balance;
+  }
+
+  .ls-latest__summary {
+    margin: 36px 0 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.65;
+    letter-spacing: .01em;
+  }
+
+  .ls-latest__cta {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 32px;
+    padding: 12px 32px;
+    background: #0a0a0a;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .2em;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .ls-latest__cta:is(:hover, :focus-visible) {
+    background: #303030;
+    color: #fff;
+  }
+
+  .ls-latest__toggle {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(0 0 0 / 55%);
+    cursor: pointer;
+  }
+
+  .ls-latest__toggle svg { margin: auto; }
+  .ls-latest__toggle:not(.is-playing) .ls-latest__pause,
+  .ls-latest__toggle.is-playing .ls-latest__play { display: none; }
+
+  .ls-latest :is(a, button):focus-visible {
+    outline: 2px solid #0a0a0a;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px white;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ls-latest__cta { transition: background-color var(--m-duration-quick, 180ms) ease; }
+  }
+
+  @media (max-width: 749px) {
+    .ls-latest { grid-template-columns: minmax(0, 1fr); }
+    .ls-latest__copy { padding: 40px 24px 48px; }
+    .ls-latest__label { margin-bottom: 24px; }
+    .ls-latest__summary { margin-top: 20px; }
+    .ls-latest__cta { margin-top: 24px; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class LatestPostVideo extends HTMLElement {
+    connectedCallback() {
+      this.video = this.querySelector('video');
+      this.button = this.querySelector('button');
+      if (!this.video || !this.button || !window.IntersectionObserver) return;
+
+      this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.video.controls = false;
+      this.button.hidden = false;
+      this.button.addEventListener('click', this.togglePlayback);
+      this.video.addEventListener('play', this.updateButton);
+      this.video.addEventListener('pause', this.updateButton);
+      this.motion.addEventListener?.('change', this.resetPreference);
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.visible = entry.isIntersecting;
+        this.updatePlayback();
+      });
+      this.observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      this.motion?.removeEventListener?.('change', this.resetPreference);
+      this.button?.removeEventListener('click', this.togglePlayback);
+      this.video?.removeEventListener('play', this.updateButton);
+      this.video?.removeEventListener('pause', this.updateButton);
+      this.video?.pause();
+    }
+
+    togglePlayback = () => {
+      this.playRequested = this.video.paused;
+      this.updatePlayback();
+    };
+
+    resetPreference = () => {
+      this.playRequested = undefined;
+      this.updatePlayback();
+    };
+
+    updatePlayback() {
+      if (this.visible && (this.playRequested ?? !this.motion.matches)) {
+        this.video.play().catch(this.updateButton);
+      } else {
+        this.video.pause();
+      }
+    }
+
+    updateButton = () => {
+      const playing = !this.video.paused;
+      this.button.classList.toggle('is-playing', playing);
+      this.button.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+    };
+  }
+
+  customElements.define('ls-post-video', LatestPostVideo);
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Latest blog post",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog",
+      "info": "Shows the most recent published post. To use a video instead of its featured image, add a single video file to the blog post metafield custom.featured_video."
+    },
+    {
+      "type": "image_picker",
+      "id": "fallback_image",
+      "label": "Fallback image",
+      "info": "Used only if the latest post has no video or featured image."
+    }
+  ],
+  "presets": [{ "name": "Latest blog post" }]
+}
+{% endschema %}
