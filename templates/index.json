@@ -67,7 +67,7 @@
         "tab_iUFWPP": {
           "type": "tab",
           "settings": {
-            "image": "shopify://shop_images/825320655_18127313848868527_2629761111224467597_n.jpg",
+            "image": "shopify://shop_images/lestyle-model-1.webp",
             "heading": "Mens",
             "subheading": "<p>Explore new collections from <strong>Marcelo Burlon</strong></p>",
             "link": "shopify://collections/mens"
@@ -76,7 +76,7 @@
         "tab_FRQYjz": {
           "type": "tab",
           "settings": {
-            "image": "shopify://shop_images/lestyle_product_image_21102026_310008_6a81e6ff-e83a-4079-9713-83a255a087cf.png",
+            "image": "shopify://shop_images/lestyle-model-5.webp",
             "heading": "Womens",
             "subheading": "<p>Explore <strong>Versace Jeans Couture</strong> new collection</p>",
             "link": "shopify://collections/womens"
@@ -85,7 +85,7 @@
         "tab_kH7myU": {
           "type": "tab",
           "settings": {
-            "image": "shopify://shop_images/lestyle-model-kids-palm-angels_1.png",
+            "image": "shopify://shop_images/lestyle-model-6.webp",
             "heading": "Junior",
             "subheading": "<p>Shop new collections from <strong>Palm Angels</strong></p>",
             "link": "shopify://collections/kids"
@@ -535,8 +535,8 @@
     "latest_blog_post_znM7Na": {
       "type": "latest-blog-post",
       "custom_css": [
-        "@media (max-width: 767px) {.ls-latest__media {width: 100vw; margin-inline: calc(50% - 50vw);}}",
-        "@media (min-width: 768px) {.m-section-py {padding-bottom: 0;}}"
+        "@media (max-width: 767px) {.ls-latest__media {width: 100vw; margin-inline: calc(50% - 50vw); }}",
+        "@media (min-width: 768px) {.m-section-py {padding-bottom: 0; }}"
       ],
       "name": "Latest blog post",
       "settings": {
