@@ -68,9 +68,9 @@
         "tab_iUFWPP": {
           "type": "tab",
           "settings": {
-            "image": "shopify://shop_images/lestyle-model-1.webp",
+            "image": "shopify://shop_images/lestyle-model-casablance-mens_1.webp",
             "heading": "Mens",
-            "subheading": "<p>Explore new collections from <strong>Marcelo Burlon</strong></p>",
+            "subheading": "<p>Explore new collections from <strong>Casablanca</strong></p>",
             "link": "shopify://collections/mens"
           }
         },
@@ -79,16 +79,16 @@
           "settings": {
             "image": "shopify://shop_images/lestyle-model-5.webp",
             "heading": "Womens",
-            "subheading": "<p>Explore <strong>Versace Jeans Couture</strong> new collection</p>",
+            "subheading": "<p>Explore <strong>Roberto Cavalli</strong> new collection</p>",
             "link": "shopify://collections/womens"
           }
         },
         "tab_kH7myU": {
           "type": "tab",
           "settings": {
-            "image": "shopify://shop_images/lestyle-model-6.webp",
+            "image": "shopify://shop_images/lestyle-model-fendi-baby-kids_1.webp",
             "heading": "Junior",
-            "subheading": "<p>Shop new collections from <strong>Palm Angels</strong></p>",
+            "subheading": "<p>Shop new collections from <strong>Fendi</strong></p>",
             "link": "shopify://collections/kids"
           }
         },
@@ -269,11 +269,24 @@
     "custom_card_carousel_HeykPg": {
       "type": "custom-card-carousel",
       "blocks": {
+        "card_BfVQWe": {
+          "type": "card",
+          "name": "Card",
+          "settings": {
+            "image": "shopify://shop_images/lestyle-model-versace-bathrobe_1.webp",
+            "header_text": "Bathrobes",
+            "subheader_text": "Versace, Roberto Cavalli",
+            "link": "shopify://collections/home-collection-bathrobes",
+            "label_text": "Just Restocked",
+            "label_color": "#c19967",
+            "button_text": ""
+          }
+        },
         "card_dtFdem": {
           "type": "card",
           "name": "Card",
           "settings": {
-            "image": "shopify://shop_images/lestyle-model-versace-kids-dresses-skirts.webp",
+            "image": "shopify://shop_images/lestyle-model-versace-palm-angels-kids-teen.webp",
             "header_text": "Teens",
             "subheader_text": "Sizes from 12 year",
             "link": "shopify://collections/kids-teens",
@@ -286,24 +299,11 @@
           "type": "card",
           "name": "Card",
           "settings": {
-            "image": "shopify://shop_images/lestyle-model-mens1-dsquared2_1.webp",
+            "image": "shopify://shop_images/lestyle-model-casablance-mens1_1.webp",
             "header_text": "Mens New Arrivals",
-            "subheader_text": "Marcelo Burlon, Dsquared2, Gran Sasso and more",
+            "subheader_text": "Marcelo Burlon, Dsquared2, Casablanca and more",
             "link": "shopify://collections/mens-new-arrivals",
             "label_text": "New",
-            "label_color": "#c19967",
-            "button_text": ""
-          }
-        },
-        "card_BfVQWe": {
-          "type": "card",
-          "name": "Card",
-          "settings": {
-            "image": "shopify://shop_images/lestyle-model-womens-versace-bathrobe1.webp",
-            "header_text": "Bathrobes",
-            "subheader_text": "Versace, Roberto Cavalli",
-            "link": "shopify://collections/home-collection-bathrobes",
-            "label_text": "",
             "label_color": "#c19967",
             "button_text": ""
           }
@@ -349,9 +349,9 @@
         }
       },
       "block_order": [
+        "card_BfVQWe",
         "card_dtFdem",
         "card_Qc7zEM",
-        "card_BfVQWe",
         "card_jVynpa",
         "card_cfERde",
         "card_KJmxxY"
